@@ -252,11 +252,14 @@ class Session:
                 if usable and track.result is None:
                     buf = self.buffers.setdefault(track.id, [])
                     buf.append(dict(seq=seq, time=t_src, image=im, opening=o, quad=quad, wall=wall))
-                    if len(buf) > self.MAX_BUFFER:   # keep views spread over time
-                        gaps = [buf[i + 1]['seq'] - buf[i - 1]['seq'] for i in range(1, len(buf) - 1)]
-                        buf.pop(1 + int(np.argmin(gaps)))
-                        self.stats['views_not_analysed'] += 1
+                    self._trim(buf)
                     self.work.notify_all()
+
+    def _trim(self, buf):
+        if len(buf) > self.MAX_BUFFER:       # keep views spread over time
+            gaps = [buf[i + 1]['seq'] - buf[i - 1]['seq'] for i in range(1, len(buf) - 1)]
+            buf.pop(1 + int(np.argmin(gaps)))
+            self.stats['views_not_analysed'] += 1
 
     def _on_exit(self, track, frame, why):
         now = time.monotonic()

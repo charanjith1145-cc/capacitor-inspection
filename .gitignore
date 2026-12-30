@@ -6,3 +6,11 @@ __pycache__/
 uploads/
 results/
 experiments/cache/
+benchmark_white/
+phase2_white_review/
+datasets/
+phase2/annotation/
+*.before_webcam
+*.before_queue
+*.log
+phase3/overlay_samples.jpg

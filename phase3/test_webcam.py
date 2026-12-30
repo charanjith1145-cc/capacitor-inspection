@@ -1,0 +1,152 @@
+"""Webcam pipeline with a scripted camera and scripted detections (no models, no hardware)."""
+import threading, time, unittest
+from pathlib import Path
+from unittest import mock
+import numpy as np
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import demo, webcam, auto_box_replay as A
+from types import SimpleNamespace
+from test_fusion import GRID, BOX
+
+
+class Source:
+    """30 fps scripted camera. The frame number is written into pixel (0,0)."""
+    speed, total, fps, name = 1.0, 0, 30.0, 'scripted'
+
+    def __init__(self, frames=90, end=None):
+        self.n, self.end, self.released = frames, end, threading.Event()
+
+    def frames(self, stop):
+        try:
+            for n in range(1, self.n + 1):
+                if stop.wait(1 / 30):
+                    return
+                im = np.zeros((600, 600, 3), np.uint8)
+                im[0, 0] = n % 256, n // 256, 0
+                yield n, n / 30, im
+            if self.end == 'disconnect':
+                raise IOError('Camera disconnected: frame read failed')
+            if self.end == 'stall':
+                stop.wait(8)
+        finally:
+            self.released.set()
+
+
+class Model:
+    def predict(self, *a, **k):
+        return []
+
+
+def number(im):
+    return int(im[0, 0, 0]) + 256 * int(im[0, 0, 1])
+
+
+def shift(n):
+    """Box rests, then moves down to the exit edge from frame 60."""
+    return max(0, n - 60) * 6
+
+
+def script(last_full=60, vanish=None):
+    def openings(model, im):
+        n = number(im)
+        if (vanish and n > vanish) or n > 90:
+            return []
+        dy = shift(n)
+        quad = BOX + np.float32([0, dy])
+        full = n <= last_full
+        return [A.Opening(quad, .9, full, 'x', tuple(quad.mean(0)),
+                          (False, False, False, not full), (0, 0, 0, 0))]
+    return openings
+
+
+def run(count=50, source=None, openings=None, delay=0, **kw):
+    def extract(model, im, *a):
+        time.sleep(delay)
+        dy = shift(number(im))
+        return [SimpleNamespace(x=x, y=y + dy, r=19, supported=True) for x, y in GRID[:count]]
+    source = source or Source(100)
+    with mock.patch.object(A, 'openings', openings or script()), \
+            mock.patch.object(webcam, 'extract', extract), \
+            mock.patch.object(webcam, 'dedup', lambda c, strict: (c, None)):
+        s = webcam.Session(source, Model(), Model(), draw=demo.draw, **kw)
+        s.start()
+        s.thread.join(20)
+    return s
+
+
+class WebcamTests(unittest.TestCase):
+    def reasons(self, s):
+        return ' | '.join(s.life.faults + [r['reason'] for r in s.life.records])
+
+    def test_full_box_passes_and_overlay_is_on_its_own_frame(self):
+        s = run(50)
+        self.assertEqual([r['status'] for r in s.life.records], ['PASS'], self.reasons(s))
+        self.assertFalse(s.life.stopped, self.reasons(s))
+        self.assertEqual(number(s.analysed['image']), s.analysed['seq'] % 256 + 256 * (s.analysed['seq'] // 256))
+
+    def test_full_queue_drops_the_stalest_view(self):
+        for size in (1, 2):
+            s = webcam.Session(Source(), Model(), Model(), draw=demo.draw)
+            s.MAX_BUFFER = size
+            buf = []
+            for n in range(6):
+                buf.append(n)
+                s._trim(buf)
+            self.assertEqual(buf, list(range(6 - size, 6)))
+            self.assertEqual(s.stats['views_not_analysed'], 6 - size)
+        self.assertEqual(webcam.Session.MAX_BUFFER, 2)
+
+    def test_confirmed_ids_survive_dropped_frames(self):
+        seen = []
+        real = webcam.BoxMemory.add
+
+        def add(memory, *a):
+            out = real(memory, *a)
+            seen.append({t['id'] for t in memory.confirmed()})
+            return out
+        with mock.patch.object(webcam.BoxMemory, 'add', add):
+            s = run(50, delay=.25)
+        self.assertGreater(s.stats['views_not_analysed'], 0)
+        first = next(ids for ids in seen if ids)
+        self.assertEqual((len(first), first), (50, seen[-1]))
+
+    def test_49_stops(self):
+        s = run(49)
+        self.assertEqual(s.life.records[0]['status'], 'UNCERTAIN')
+        self.assertTrue(s.life.stopped)
+
+    def test_disconnection_stops(self):
+        s = run(source=Source(40, 'disconnect'))
+        self.assertTrue(s.life.stopped)
+        self.assertIn('disconnected', s.life.faults[0])
+        self.assertNotIn('PASS', [r['status'] for r in s.life.records])
+
+    def test_frozen_stream_stops(self):
+        s = run(source=Source(40, 'stall'))
+        self.assertTrue(s.life.stopped)
+        self.assertIn('no new frame', s.life.faults[0])
+
+    def test_box_vanishing_without_exit_stops(self):
+        s = run(source=Source(80), openings=script(vanish=40))
+        self.assertIn('Box left view', s.life.faults[0], self.reasons(s))
+        self.assertNotIn('PASS', [r['status'] for r in s.life.records])
+
+    def test_missed_deadline_stops(self):
+        s = run(delay=1.0, deadline_s=.2)
+        self.assertTrue(s.life.stopped)
+        self.assertIn('deadline', self.reasons(s))
+
+    def test_operator_stop_releases_camera(self):
+        source = Source(10_000)
+        stop = threading.Event()
+        threading.Timer(1.0, stop.set).start()
+        with mock.patch.object(A, 'openings', lambda m, im: []), mock.patch.object(demo, 'loaded', [Model(), Model()]), \
+                mock.patch.object(demo.boxfix, 'apply', lambda: None):
+            session = demo.watch(source, stop)
+        self.assertTrue(source.released.is_set())
+        self.assertEqual((session.phase, demo.current['conveyor']), ('complete', 'STOP'))
+
+
+if __name__ == '__main__':
+    unittest.main()

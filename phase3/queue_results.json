@@ -1,0 +1,1346 @@
+[
+ {
+  "video": "white_48_arranged",
+  "queue": "original",
+  "video_s": 20.1,
+  "box_ms": 106,
+  "capacitor_ms": 610,
+  "lag_ms": 2735,
+  "lag_max_ms": 3625,
+  "processed": 18,
+  "discarded": 51,
+  "counts": [
+   48
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "48 confirmed capacitors"
+  ],
+  "decision_s": [
+   2.27
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_48_arranged",
+  "queue": "5",
+  "video_s": 20.1,
+  "box_ms": 112,
+  "capacitor_ms": 614,
+  "lag_ms": 1422,
+  "lag_max_ms": 3625,
+  "processed": 18,
+  "discarded": 48,
+  "counts": [
+   48
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "48 confirmed capacitors"
+  ],
+  "decision_s": [
+   2.39
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_48_arranged",
+  "queue": "2",
+  "video_s": 20.1,
+  "box_ms": 113,
+  "capacitor_ms": 638,
+  "lag_ms": 1031,
+  "lag_max_ms": 2266,
+  "processed": 15,
+  "discarded": 48,
+  "counts": [
+   48
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "48 confirmed capacitors"
+  ],
+  "decision_s": [
+   0.72
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_48_arranged",
+  "queue": "1",
+  "video_s": 20.1,
+  "box_ms": 114,
+  "capacitor_ms": 640,
+  "lag_ms": 914,
+  "lag_max_ms": 1157,
+  "processed": 14,
+  "discarded": 49,
+  "counts": [
+   48
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "48 confirmed capacitors"
+  ],
+  "decision_s": [
+   0.0
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_48_fast",
+  "queue": "original",
+  "video_s": 9.0,
+  "box_ms": 106,
+  "capacitor_ms": 600,
+  "lag_ms": 2250,
+  "lag_max_ms": 3594,
+  "processed": 9,
+  "discarded": 9,
+  "counts": [
+   48
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "48 confirmed capacitors"
+  ],
+  "decision_s": [
+   3.19
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_48_fast",
+  "queue": "5",
+  "video_s": 9.0,
+  "box_ms": 115,
+  "capacitor_ms": 582,
+  "lag_ms": 1625,
+  "lag_max_ms": 3688,
+  "processed": 9,
+  "discarded": 9,
+  "counts": [
+   48
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "48 confirmed capacitors"
+  ],
+  "decision_s": [
+   3.28
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_48_fast",
+  "queue": "2",
+  "video_s": 9.0,
+  "box_ms": 120,
+  "capacitor_ms": 670,
+  "lag_ms": 1188,
+  "lag_max_ms": 1875,
+  "processed": 5,
+  "discarded": 10,
+  "counts": [
+   48
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 5 full-box frames"
+  ],
+  "decision_s": [
+   1.41
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_48_fast",
+  "queue": "1",
+  "video_s": 9.0,
+  "box_ms": 105,
+  "capacitor_ms": 575,
+  "lag_ms": 844,
+  "lag_max_ms": 1203,
+  "processed": 5,
+  "discarded": 12,
+  "counts": [
+   48
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 5 full-box frames"
+  ],
+  "decision_s": [
+   0.67
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_48_jumbled",
+  "queue": "original",
+  "video_s": 20.0,
+  "box_ms": 111,
+  "capacitor_ms": 614,
+  "lag_ms": 3313,
+  "lag_max_ms": 4094,
+  "processed": 20,
+  "discarded": 52,
+  "counts": [
+   48
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "48 confirmed capacitors"
+  ],
+  "decision_s": [
+   3.75
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_48_jumbled",
+  "queue": "5",
+  "video_s": 20.0,
+  "box_ms": 114,
+  "capacitor_ms": 618,
+  "lag_ms": 1360,
+  "lag_max_ms": 3438,
+  "processed": 19,
+  "discarded": 51,
+  "counts": [
+   47
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "47 confirmed capacitors"
+  ],
+  "decision_s": [
+   3.23
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_48_jumbled",
+  "queue": "2",
+  "video_s": 20.0,
+  "box_ms": 112,
+  "capacitor_ms": 620,
+  "lag_ms": 1015,
+  "lag_max_ms": 1500,
+  "processed": 16,
+  "discarded": 54,
+  "counts": [
+   46
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "46 confirmed capacitors"
+  ],
+  "decision_s": [
+   1.25
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_48_jumbled",
+  "queue": "1",
+  "video_s": 20.0,
+  "box_ms": 110,
+  "capacitor_ms": 619,
+  "lag_ms": 844,
+  "lag_max_ms": 1422,
+  "processed": 16,
+  "discarded": 55,
+  "counts": [
+   46
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "46 confirmed capacitors"
+  ],
+  "decision_s": [
+   1.02
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_48_jumbled_fast",
+  "queue": "original",
+  "video_s": 7.3,
+  "box_ms": 108,
+  "capacitor_ms": 598,
+  "lag_ms": 2235,
+  "lag_max_ms": 3375,
+  "processed": 7,
+  "discarded": 4,
+  "counts": [
+   43
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 7 full-box frames"
+  ],
+  "decision_s": [
+   3.12
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_48_jumbled_fast",
+  "queue": "5",
+  "video_s": 7.3,
+  "box_ms": 116,
+  "capacitor_ms": 586,
+  "lag_ms": 1828,
+  "lag_max_ms": 3344,
+  "processed": 7,
+  "discarded": 3,
+  "counts": [
+   44
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 7 full-box frames"
+  ],
+  "decision_s": [
+   2.97
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_48_jumbled_fast",
+  "queue": "2",
+  "video_s": 7.3,
+  "box_ms": 114,
+  "capacitor_ms": 666,
+  "lag_ms": 1078,
+  "lag_max_ms": 1782,
+  "processed": 4,
+  "discarded": 6,
+  "counts": [
+   0
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 4 full-box frames"
+  ],
+  "decision_s": [
+   1.36
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_48_jumbled_fast",
+  "queue": "1",
+  "video_s": 7.3,
+  "box_ms": 110,
+  "capacitor_ms": 571,
+  "lag_ms": 875,
+  "lag_max_ms": 1390,
+  "processed": 4,
+  "discarded": 7,
+  "counts": [
+   0
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 4 full-box frames"
+  ],
+  "decision_s": [
+   1.09
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_49_arranged",
+  "queue": "original",
+  "video_s": 24.5,
+  "box_ms": 109,
+  "capacitor_ms": 612,
+  "lag_ms": 2969,
+  "lag_max_ms": 3984,
+  "processed": 18,
+  "discarded": 42,
+  "counts": [
+   49
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "49 confirmed capacitors"
+  ],
+  "decision_s": [
+   3.7
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_49_arranged",
+  "queue": "5",
+  "video_s": 24.5,
+  "box_ms": 105,
+  "capacitor_ms": 606,
+  "lag_ms": 1375,
+  "lag_max_ms": 3907,
+  "processed": 18,
+  "discarded": 47,
+  "counts": [
+   49
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "49 confirmed capacitors"
+  ],
+  "decision_s": [
+   3.5
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_49_arranged",
+  "queue": "2",
+  "video_s": 24.5,
+  "box_ms": 107,
+  "capacitor_ms": 603,
+  "lag_ms": 1016,
+  "lag_max_ms": 1938,
+  "processed": 15,
+  "discarded": 47,
+  "counts": [
+   49
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "49 confirmed capacitors"
+  ],
+  "decision_s": [
+   1.64
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_49_arranged",
+  "queue": "1",
+  "video_s": 24.5,
+  "box_ms": 107,
+  "capacitor_ms": 601,
+  "lag_ms": 844,
+  "lag_max_ms": 1125,
+  "processed": 13,
+  "discarded": 48,
+  "counts": [
+   49
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "49 confirmed capacitors"
+  ],
+  "decision_s": [
+   0.58
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_49_fast",
+  "queue": "original",
+  "video_s": 8.4,
+  "box_ms": 105,
+  "capacitor_ms": 571,
+  "lag_ms": 2336,
+  "lag_max_ms": 3672,
+  "processed": 8,
+  "discarded": 4,
+  "counts": [
+   49
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "49 confirmed capacitors"
+  ],
+  "decision_s": [
+   3.22
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_49_fast",
+  "queue": "5",
+  "video_s": 8.4,
+  "box_ms": 106,
+  "capacitor_ms": 581,
+  "lag_ms": 1985,
+  "lag_max_ms": 3516,
+  "processed": 8,
+  "discarded": 4,
+  "counts": [
+   49
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "49 confirmed capacitors"
+  ],
+  "decision_s": [
+   3.16
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_49_fast",
+  "queue": "2",
+  "video_s": 8.4,
+  "box_ms": 109,
+  "capacitor_ms": 617,
+  "lag_ms": 1125,
+  "lag_max_ms": 2125,
+  "processed": 5,
+  "discarded": 6,
+  "counts": [
+   49
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 5 full-box frames"
+  ],
+  "decision_s": [
+   1.66
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_49_fast",
+  "queue": "1",
+  "video_s": 8.4,
+  "box_ms": 107,
+  "capacitor_ms": 607,
+  "lag_ms": 860,
+  "lag_max_ms": 1266,
+  "processed": 4,
+  "discarded": 8,
+  "counts": [
+   0
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 4 full-box frames"
+  ],
+  "decision_s": [
+   0.94
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_49_jumbled",
+  "queue": "original",
+  "video_s": 25.0,
+  "box_ms": 110,
+  "capacitor_ms": 639,
+  "lag_ms": 3313,
+  "lag_max_ms": 3859,
+  "processed": 19,
+  "discarded": 52,
+  "counts": [
+   49
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "49 confirmed capacitors"
+  ],
+  "decision_s": [
+   3.41
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_49_jumbled",
+  "queue": "5",
+  "video_s": 25.0,
+  "box_ms": 112,
+  "capacitor_ms": 638,
+  "lag_ms": 1438,
+  "lag_max_ms": 3969,
+  "processed": 19,
+  "discarded": 51,
+  "counts": [
+   49
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "49 confirmed capacitors"
+  ],
+  "decision_s": [
+   3.58
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_49_jumbled",
+  "queue": "2",
+  "video_s": 25.0,
+  "box_ms": 109,
+  "capacitor_ms": 595,
+  "lag_ms": 953,
+  "lag_max_ms": 1922,
+  "processed": 17,
+  "discarded": 57,
+  "counts": [
+   49
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "49 confirmed capacitors"
+  ],
+  "decision_s": [
+   1.48
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_49_jumbled",
+  "queue": "1",
+  "video_s": 25.0,
+  "box_ms": 109,
+  "capacitor_ms": 597,
+  "lag_ms": 859,
+  "lag_max_ms": 1281,
+  "processed": 16,
+  "discarded": 58,
+  "counts": [
+   49
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "49 confirmed capacitors"
+  ],
+  "decision_s": [
+   0.95
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_49_jumbled_fast",
+  "queue": "original",
+  "video_s": 11.3,
+  "box_ms": 85,
+  "capacitor_ms": 542,
+  "lag_ms": 641,
+  "lag_max_ms": 641,
+  "processed": 1,
+  "discarded": 0,
+  "counts": [
+   0
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 1 full-box frames"
+  ],
+  "decision_s": [
+   0.0
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_49_jumbled_fast",
+  "queue": "5",
+  "video_s": 11.3,
+  "box_ms": 87,
+  "capacitor_ms": null,
+  "lag_ms": null,
+  "lag_max_ms": null,
+  "processed": 0,
+  "discarded": 0,
+  "counts": [
+   0
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 0 full-box frames"
+  ],
+  "decision_s": [
+   0.0
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_49_jumbled_fast",
+  "queue": "2",
+  "video_s": 11.3,
+  "box_ms": 86,
+  "capacitor_ms": null,
+  "lag_ms": null,
+  "lag_max_ms": null,
+  "processed": 0,
+  "discarded": 0,
+  "counts": [
+   0
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 0 full-box frames"
+  ],
+  "decision_s": [
+   0.0
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_49_jumbled_fast",
+  "queue": "1",
+  "video_s": 11.3,
+  "box_ms": 85,
+  "capacitor_ms": null,
+  "lag_ms": null,
+  "lag_max_ms": null,
+  "processed": 0,
+  "discarded": 0,
+  "counts": [
+   0
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 0 full-box frames"
+  ],
+  "decision_s": [
+   0.0
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_50_arranged",
+  "queue": "original",
+  "video_s": 24.8,
+  "box_ms": 101,
+  "capacitor_ms": 632,
+  "lag_ms": 3094,
+  "lag_max_ms": 4203,
+  "processed": 18,
+  "discarded": 47,
+  "counts": [
+   50
+  ],
+  "verdicts": [
+   "PASS"
+  ],
+  "reasons": [
+   "exactly 50 confirmed and seen together repeatedly"
+  ],
+  "decision_s": [
+   3.84
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_50_arranged",
+  "queue": "5",
+  "video_s": 24.8,
+  "box_ms": 107,
+  "capacitor_ms": 648,
+  "lag_ms": 1453,
+  "lag_max_ms": 3875,
+  "processed": 17,
+  "discarded": 45,
+  "counts": [
+   50
+  ],
+  "verdicts": [
+   "PASS"
+  ],
+  "reasons": [
+   "exactly 50 confirmed and seen together repeatedly"
+  ],
+  "decision_s": [
+   3.38
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_50_arranged",
+  "queue": "2",
+  "video_s": 24.8,
+  "box_ms": 97,
+  "capacitor_ms": 650,
+  "lag_ms": 1016,
+  "lag_max_ms": 2188,
+  "processed": 15,
+  "discarded": 50,
+  "counts": [
+   50
+  ],
+  "verdicts": [
+   "PASS"
+  ],
+  "reasons": [
+   "exactly 50 confirmed and seen together repeatedly"
+  ],
+  "decision_s": [
+   1.76
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_50_arranged",
+  "queue": "1",
+  "video_s": 24.8,
+  "box_ms": 104,
+  "capacitor_ms": 607,
+  "lag_ms": 859,
+  "lag_max_ms": 1265,
+  "processed": 13,
+  "discarded": 48,
+  "counts": [
+   50
+  ],
+  "verdicts": [
+   "PASS"
+  ],
+  "reasons": [
+   "exactly 50 confirmed and seen together repeatedly"
+  ],
+  "decision_s": [
+   0.44
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_50_fast",
+  "queue": "original",
+  "video_s": 10.2,
+  "box_ms": 106,
+  "capacitor_ms": 667,
+  "lag_ms": 2758,
+  "lag_max_ms": 3813,
+  "processed": 10,
+  "discarded": 16,
+  "counts": [
+   50
+  ],
+  "verdicts": [
+   "PASS"
+  ],
+  "reasons": [
+   "exactly 50 confirmed and seen together repeatedly"
+  ],
+  "decision_s": [
+   3.72
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_50_fast",
+  "queue": "5",
+  "video_s": 10.2,
+  "box_ms": 112,
+  "capacitor_ms": 611,
+  "lag_ms": 1547,
+  "lag_max_ms": 3891,
+  "processed": 10,
+  "discarded": 14,
+  "counts": [
+   50
+  ],
+  "verdicts": [
+   "PASS"
+  ],
+  "reasons": [
+   "exactly 50 confirmed and seen together repeatedly"
+  ],
+  "decision_s": [
+   3.55
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_50_fast",
+  "queue": "2",
+  "video_s": 10.2,
+  "box_ms": 109,
+  "capacitor_ms": 626,
+  "lag_ms": 1063,
+  "lag_max_ms": 1687,
+  "processed": 7,
+  "discarded": 18,
+  "counts": [
+   50
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 7 full-box frames"
+  ],
+  "decision_s": [
+   1.31
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_50_fast",
+  "queue": "1",
+  "video_s": 10.2,
+  "box_ms": 102,
+  "capacitor_ms": 638,
+  "lag_ms": 899,
+  "lag_max_ms": 968,
+  "processed": 6,
+  "discarded": 23,
+  "counts": [
+   50
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 6 full-box frames"
+  ],
+  "decision_s": [
+   0.59
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_50_jumbled",
+  "queue": "original",
+  "video_s": 18.1,
+  "box_ms": 108,
+  "capacitor_ms": 537,
+  "lag_ms": 2711,
+  "lag_max_ms": 4062,
+  "processed": 14,
+  "discarded": 25,
+  "counts": [
+   50
+  ],
+  "verdicts": [
+   "PASS"
+  ],
+  "reasons": [
+   "exactly 50 confirmed and seen together repeatedly"
+  ],
+  "decision_s": [
+   3.5
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_50_jumbled",
+  "queue": "5",
+  "video_s": 18.1,
+  "box_ms": 121,
+  "capacitor_ms": 734,
+  "lag_ms": 2679,
+  "lag_max_ms": 4266,
+  "processed": 10,
+  "discarded": 12,
+  "counts": [
+   50
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "no repeated single-frame view of exactly the same 50"
+  ],
+  "decision_s": [
+   4.02
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_50_jumbled",
+  "queue": "2",
+  "video_s": 18.1,
+  "box_ms": 158,
+  "capacitor_ms": 1078,
+  "lag_ms": 1875,
+  "lag_max_ms": 3125,
+  "processed": 7,
+  "discarded": 15,
+  "counts": [
+   50
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 7 full-box frames"
+  ],
+  "decision_s": [
+   2.62
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_50_jumbled",
+  "queue": "1",
+  "video_s": 18.1,
+  "box_ms": 164,
+  "capacitor_ms": 1145,
+  "lag_ms": 1563,
+  "lag_max_ms": 2250,
+  "processed": 5,
+  "discarded": 13,
+  "counts": [
+   46
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 5 full-box frames"
+  ],
+  "decision_s": [
+   1.12
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_50_jumbled_fast",
+  "queue": "original",
+  "video_s": 8.7,
+  "box_ms": 143,
+  "capacitor_ms": 771,
+  "lag_ms": 2641,
+  "lag_max_ms": 4359,
+  "processed": 7,
+  "discarded": 4,
+  "counts": [
+   43
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "Inspection deadline missed; verdict not reliable in time"
+  ],
+  "decision_s": [
+   4.05
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_50_jumbled_fast",
+  "queue": "5",
+  "video_s": 8.7,
+  "box_ms": 176,
+  "capacitor_ms": 735,
+  "lag_ms": 2422,
+  "lag_max_ms": 4094,
+  "processed": 7,
+  "discarded": 2,
+  "counts": [
+   46
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 7 full-box frames"
+  ],
+  "decision_s": [
+   3.7
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_50_jumbled_fast",
+  "queue": "2",
+  "video_s": 8.7,
+  "box_ms": 183,
+  "capacitor_ms": 735,
+  "lag_ms": 1516,
+  "lag_max_ms": 2265,
+  "processed": 5,
+  "discarded": 5,
+  "counts": [
+   38
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 5 full-box frames"
+  ],
+  "decision_s": [
+   1.89
+  ],
+  "faults": []
+ },
+ {
+  "video": "white_50_jumbled_fast",
+  "queue": "1",
+  "video_s": 8.7,
+  "box_ms": 150,
+  "capacitor_ms": 790,
+  "lag_ms": 1141,
+  "lag_max_ms": 1859,
+  "processed": 4,
+  "discarded": 7,
+  "counts": [
+   0
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 4 full-box frames"
+  ],
+  "decision_s": [
+   1.53
+  ],
+  "faults": []
+ },
+ {
+  "video": "confirmed_50",
+  "queue": "original",
+  "video_s": 14.4,
+  "box_ms": 150,
+  "capacitor_ms": 790,
+  "lag_ms": 3289,
+  "lag_max_ms": 4375,
+  "processed": 10,
+  "discarded": 15,
+  "counts": [
+   49
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "Inspection deadline missed; verdict not reliable in time"
+  ],
+  "decision_s": [
+   4.02
+  ],
+  "faults": []
+ },
+ {
+  "video": "confirmed_50",
+  "queue": "5",
+  "video_s": 14.4,
+  "box_ms": 137,
+  "capacitor_ms": 758,
+  "lag_ms": 1828,
+  "lag_max_ms": 4313,
+  "processed": 10,
+  "discarded": 13,
+  "counts": [
+   49
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "49 confirmed capacitors"
+  ],
+  "decision_s": [
+   3.95
+  ],
+  "faults": []
+ },
+ {
+  "video": "confirmed_50",
+  "queue": "2",
+  "video_s": 14.4,
+  "box_ms": 149,
+  "capacitor_ms": 802,
+  "lag_ms": 1266,
+  "lag_max_ms": 2218,
+  "processed": 7,
+  "discarded": 16,
+  "counts": [
+   49
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 7 full-box frames"
+  ],
+  "decision_s": [
+   1.56
+  ],
+  "faults": []
+ },
+ {
+  "video": "confirmed_50",
+  "queue": "1",
+  "video_s": 14.4,
+  "box_ms": 176,
+  "capacitor_ms": 786,
+  "lag_ms": 1164,
+  "lag_max_ms": 3484,
+  "processed": 6,
+  "discarded": 17,
+  "counts": [
+   49
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 6 full-box frames"
+  ],
+  "decision_s": [
+   2.11
+  ],
+  "faults": []
+ },
+ {
+  "video": "suspected_underfilled",
+  "queue": "original",
+  "video_s": 15.7,
+  "box_ms": 144,
+  "capacitor_ms": 851,
+  "lag_ms": 4539,
+  "lag_max_ms": 5328,
+  "processed": 8,
+  "discarded": 10,
+  "counts": [
+   41
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "Inspection deadline missed; verdict not reliable in time"
+  ],
+  "decision_s": [
+   4.05
+  ],
+  "faults": []
+ },
+ {
+  "video": "suspected_underfilled",
+  "queue": "5",
+  "video_s": 15.7,
+  "box_ms": 171,
+  "capacitor_ms": 817,
+  "lag_ms": 2609,
+  "lag_max_ms": 3984,
+  "processed": 8,
+  "discarded": 9,
+  "counts": [
+   42
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "Inspection deadline missed; verdict not reliable in time"
+  ],
+  "decision_s": [
+   4.05
+  ],
+  "faults": []
+ },
+ {
+  "video": "suspected_underfilled",
+  "queue": "2",
+  "video_s": 15.7,
+  "box_ms": 168,
+  "capacitor_ms": 840,
+  "lag_ms": 1297,
+  "lag_max_ms": 2063,
+  "processed": 7,
+  "discarded": 17,
+  "counts": [
+   41
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 7 full-box frames"
+  ],
+  "decision_s": [
+   1.58
+  ],
+  "faults": []
+ },
+ {
+  "video": "suspected_underfilled",
+  "queue": "1",
+  "video_s": 15.7,
+  "box_ms": 144,
+  "capacitor_ms": 1190,
+  "lag_ms": 1843,
+  "lag_max_ms": 2500,
+  "processed": 4,
+  "discarded": 10,
+  "counts": [
+   0
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 4 full-box frames"
+  ],
+  "decision_s": [
+   0.73
+  ],
+  "faults": []
+ }
+]
