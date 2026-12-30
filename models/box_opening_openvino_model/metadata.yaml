@@ -1,0 +1,25 @@
+description: Ultralytics YOLO11n-seg model trained on /workspace/scratch/683ef156dd8e/development/auto_box/dataset/data.yaml
+author: Ultralytics
+date: "2026-12-29T07:56:58.407430+00:00"
+version: "8.4.265"
+license: AGPL-3.0 License (https://ultralytics.com/license)
+docs: https://docs.ultralytics.com
+stride: 32
+task: segment
+head: Segment
+batch: 1
+imgsz:
+- 416
+- 416
+names:
+  0: box_opening
+args:
+  data: null
+  batch: 1
+  fraction: 1.0
+  quantize: null
+  nms: null
+  embed: null
+  dynamic: true
+channels: 3
+end2end: false

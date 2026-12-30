@@ -1,0 +1,96 @@
+[
+  {
+    "source": "confirmed_50.mp4",
+    "simulation": true,
+    "frames": 432,
+    "unique_ids": 1,
+    "stop_requested": false,
+    "faults": [],
+    "detector_calls": 144,
+    "partial_or_uncertain": 86,
+    "full": 50,
+    "capacitor_calls": 22,
+    "alignment_rejected": 21,
+    "no_detection": 8,
+    "box_detector_ms_median": 57.68,
+    "capacitor_ms_median": 522.39,
+    "records": [
+      {
+        "box_id": 1,
+        "first_frame": 1,
+        "last_match": 241,
+        "decision_frame": 241,
+        "decision_trigger": "exit_edge",
+        "expected": 50,
+        "simulation": true,
+        "stop_requested": false,
+        "status": "PASS",
+        "count": 50,
+        "reason": "Repeated clean spatially matching 50-lid configurations; no recurring extra candidate",
+        "agree": 5,
+        "full_samples": 22,
+        "matched_frames": 81,
+        "full_geometry_frames": 43,
+        "clean_50_frames": [
+          124,
+          139,
+          148,
+          157,
+          232
+        ],
+        "supported_histogram": {
+          "49": 14,
+          "50": 5,
+          "47": 2,
+          "48": 1
+        }
+      }
+    ],
+    "elapsed_seconds": 33.11
+  },
+  {
+    "source": "suspected_underfilled.mp4",
+    "simulation": true,
+    "frames": 473,
+    "unique_ids": 1,
+    "stop_requested": true,
+    "faults": [],
+    "detector_calls": 129,
+    "partial_or_uncertain": 79,
+    "no_detection": 6,
+    "full": 44,
+    "capacitor_calls": 43,
+    "alignment_rejected": 1,
+    "frames_after_stop_not_inspected": 88,
+    "box_detector_ms_median": 47.14,
+    "capacitor_ms_median": 561.85,
+    "records": [
+      {
+        "box_id": 1,
+        "first_frame": 1,
+        "last_match": 385,
+        "decision_frame": 385,
+        "decision_trigger": "exit_edge",
+        "expected": 50,
+        "simulation": true,
+        "stop_requested": true,
+        "status": "UNCERTAIN",
+        "count": null,
+        "reason": "No repeatable clean 50-lid configuration (modal evidence 42, 14/43 full samples)",
+        "agree": 0,
+        "full_samples": 43,
+        "matched_frames": 123,
+        "full_geometry_frames": 44,
+        "clean_50_frames": [],
+        "supported_histogram": {
+          "42": 14,
+          "41": 14,
+          "40": 4,
+          "39": 1,
+          "43": 10
+        }
+      }
+    ],
+    "elapsed_seconds": 37.1
+  }
+]

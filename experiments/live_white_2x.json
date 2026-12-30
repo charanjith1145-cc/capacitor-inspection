@@ -1,0 +1,65 @@
+{
+ "run_id": "ed5fb92433dc40c78e04d49e41ec5968",
+ "phase": "complete",
+ "source": "confirmed_50.mp4",
+ "speed": 2.0,
+ "simulation": true,
+ "frame": 432,
+ "total": 432,
+ "box_id": 1,
+ "conveyor": "STOP",
+ "stop_requested": true,
+ "faults": [
+  "Tracker overload: 1.0s of video not examined"
+ ],
+ "records": [
+  {
+   "box_id": 1,
+   "first_frame": 1,
+   "last_match": 161,
+   "decision_frame": 432,
+   "decision_trigger": "end_of_stream",
+   "expected": 50,
+   "simulation": true,
+   "stop_requested": true,
+   "status": "UNCERTAIN",
+   "count": null,
+   "agree": 0,
+   "reason": "Not fully inspected: a stop was already latched",
+   "full_samples": 2,
+   "matched_frames": 12,
+   "full_geometry_frames": 3,
+   "clean_50_frames": [],
+   "supported_histogram": {
+    "49": 2
+   },
+   "verify_ms": 0.1,
+   "decision_latency_s": 0.0
+  }
+ ],
+ "inspected": 1,
+ "passed": 0,
+ "uncertain": 1,
+ "pending": 0,
+ "source_fps": 60.0,
+ "camera_fps": 60.0,
+ "track_fps": 0.0,
+ "inference_fps": 0.0,
+ "box_ms": 198.9,
+ "capacitor_ms": 780.1,
+ "processing_latency_ms": 1382.5,
+ "decision_latency_s": 0.0,
+ "deadline_s": 2.0,
+ "roi": false,
+ "sample": {
+  "frame": 135,
+  "raw": 49,
+  "supported": 49
+ },
+ "tracked_frames": 12,
+ "capacitor_calls": 2,
+ "case": "white_2x",
+ "wall_s": 8.2,
+ "hung": false,
+ "occlusion": false
+}

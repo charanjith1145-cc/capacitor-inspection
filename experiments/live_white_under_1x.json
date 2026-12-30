@@ -1,0 +1,69 @@
+{
+ "run_id": "587ed38704294cfabbfc5e4d05f5526e",
+ "phase": "complete",
+ "source": "confirmed_50.mp4 + suspected_underfilled.mp4",
+ "speed": 1.0,
+ "simulation": true,
+ "frame": 950,
+ "total": 950,
+ "box_id": 1,
+ "conveyor": "STOP",
+ "stop_requested": true,
+ "faults": [],
+ "records": [
+  {
+   "box_id": 1,
+   "first_frame": 1,
+   "last_match": 296,
+   "decision_frame": 243,
+   "decision_trigger": "exit_edge",
+   "expected": 50,
+   "simulation": true,
+   "stop_requested": true,
+   "status": "UNCERTAIN",
+   "count": null,
+   "reason": "No repeatable clean 50-lid configuration (modal evidence 49, 4/6 full samples)",
+   "agree": 0,
+   "full_samples": 6,
+   "matched_frames": 93,
+   "full_geometry_frames": 49,
+   "clean_50_frames": [
+    148
+   ],
+   "supported_histogram": {
+    "49": 4,
+    "47": 1,
+    "50": 1
+   },
+   "verify_ms": 0.8,
+   "decision_latency_s": 1.78
+  }
+ ],
+ "inspected": 1,
+ "passed": 0,
+ "uncertain": 1,
+ "pending": 0,
+ "source_fps": 30.0,
+ "camera_fps": 30.0,
+ "track_fps": 0.0,
+ "inference_fps": 0.0,
+ "box_ms": 81.4,
+ "capacitor_ms": 449.1,
+ "processing_latency_ms": 797.0,
+ "decision_latency_s": 1.78,
+ "deadline_s": 4.0,
+ "roi": false,
+ "sample": {
+  "frame": 142,
+  "raw": 47,
+  "supported": 47
+ },
+ "tracked_frames": 95,
+ "capacitor_calls": 6,
+ "views_not_analysed": 22,
+ "alignment_rejected": 13,
+ "case": "white_under_1x",
+ "wall_s": 32.1,
+ "hung": false,
+ "occlusion": false
+}

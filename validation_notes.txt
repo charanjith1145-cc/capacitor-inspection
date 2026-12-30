@@ -1,0 +1,1 @@
+17 logic tests passed. Both actual sample replays verified through HTTP backend; frame JPEG, retained count evidence JPEG, report, upload, duplicate-start rejection checked. JavaScript syntax passed. Browser screenshot check unavailable (Chromium binary missing); Windows browser layout and interaction still need user validation.
