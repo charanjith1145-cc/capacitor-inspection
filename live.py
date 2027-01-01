@@ -6,7 +6,7 @@ inspector thread capacitor model on a small per-box buffer of full views
 display          the web server draws the newest frame on demand
 Anything that cannot be inspected in time becomes UNCERTAIN and latches a stop.
 """
-import threading, time, uuid
+import sys, threading, time, uuid
 from collections import Counter, deque
 import cv2, numpy as np
 import auto_box_replay as A
@@ -61,21 +61,36 @@ class CameraSource:
     speed, total = 1.0, 0
 
     def __init__(self, index=0):
-        self.index, self.name, self.fps = index, f'camera {index}', 30.0
+        """index: a local camera number, or the URL of a network (phone) stream."""
+        self.index, self.fps = index, 30.0
+        self.network = isinstance(index, str)
+        self.name = 'phone camera' if self.network else f'camera {index}'
+
+    def _open(self):
+        if self.network:
+            return cv2.VideoCapture(self.index, cv2.CAP_FFMPEG, [cv2.CAP_PROP_OPEN_TIMEOUT_MSEC, 10000,
+                                                                 cv2.CAP_PROP_READ_TIMEOUT_MSEC, 5000])
+        # DirectShow opens USB cameras on Windows much faster than the default backend.
+        cap = cv2.VideoCapture(self.index, cv2.CAP_DSHOW if sys.platform == 'win32' else cv2.CAP_ANY)
+        cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*'MJPG'))   # full frame rate over USB
+        cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
+        cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
+        return cap
 
     def frames(self, stop):
-        cap = cv2.VideoCapture(self.index)
+        cap = self._open()
         try:
             if not cap.isOpened():
-                raise IOError('Camera could not be opened')
+                raise IOError(f'Could not open {self.name}')
             fps = cap.get(cv2.CAP_PROP_FPS)
             self.fps = fps if 1 <= fps <= 240 else 30.0
-            start, n = time.monotonic(), 0
+            start, n = None, 0
             while not stop.is_set():
                 ok, im = cap.read()
                 if not ok:
                     raise IOError('Stream interrupted: camera read failed')
                 n += 1
+                start = start or time.monotonic()   # clock starts at the first frame
                 yield n, time.monotonic() - start, im
         finally:
             cap.release()
@@ -86,10 +101,34 @@ class Lifecycle(A.Lifecycle):
     def __init__(self, gap, on_exit):
         super().__init__(gap)
         self.on_exit, self.fallback_verify = on_exit, None
+        self.continuous, self.ignored = False, 0
+
+    ABSENT = 15             # tracked frames without the box before it is given up
+
+    @property
+    def stopped(self):
+        """Continuous mode never latches: each box gets its own verdict and the belt goes on."""
+        return False if self.continuous else super().stopped
+
+    def update(self, frame, found, shape):
+        if self.continuous and len(found) > 1:
+            # Background shapes: drop any much smaller than the largest. Two real boxes still count as two.
+            largest = max(cv2.contourArea(o.quad) for o in found)
+            found = [o for o in found if cv2.contourArea(o.quad) >= .4 * largest]
+        t = self.track
+        if self.continuous and not found and t and not t.exit_seen and t.missed + 1 >= self.ABSENT:
+            self.final(frame, 'disappeared')
+            self.track = None
+            return None
+        return super().update(frame, found, shape)
 
     def final(self, frame, why):
         t = self.track
         if t and t.result is None:
+            if self.continuous and not t.full_seen and t.matched < 20:
+                self.ignored += 1           # brief glimpse never seen whole: background, not a box
+                t.result = dict(status='IGNORED', stop_requested=False)
+                return
             t.result = dict(status='PENDING', stop_requested=False)
             self.on_exit(t, frame, why)
 
@@ -127,9 +166,10 @@ class Session:
     STRIDE = 3              # minimum source frames between tracked / buffered views
     MAX_BLIND_S = 1.0       # source time the tracker may miss before a box could slip by
     STALL_S = 2.0           # wall time without a new frame
+    OPEN_S = 20.0           # wall time allowed for the first frame (cameras open slowly)
 
     def __init__(self, source, box_model, cap_model, deadline_s=4.0, use_roi=False,
-                 on_done=None, screen=False, fallback_verify=None):
+                 on_done=None, screen=False, fallback_verify=None, continuous=None):
         # EXPERIMENT (off unless a registering verify() is passed): use views ORB cannot match.
         self.fallback_verify = fallback_verify
         self.screen = screen        # experimental: drop unalignable views before buffering
@@ -138,6 +178,8 @@ class Session:
         self.cap = self.roi or cap_model
         self.raw_cap = cap_model
         self.deadline = deadline_s / source.speed   # a faster belt leaves less time
+        if isinstance(source, CameraSource) and not source.network:
+            self.STRIDE = 1          # USB cameras often deliver about 10 fps: use every frame
         self.run_id = uuid.uuid4().hex
         self.lock = threading.RLock()
         self.new_frame = threading.Condition()
@@ -145,7 +187,11 @@ class Session:
         self.stop_event = threading.Event()
         self.life = Lifecycle(5, self._on_exit)
         self.life.fallback_verify = fallback_verify
+        # Cameras run continuously by default; recorded videos keep the latched stop.
+        self.life.continuous = isinstance(source, CameraSource) if continuous is None else continuous
         self.latest = None          # (seq, source_time, image, wall)
+        self.now_count = None       # (supported, raw, wall): on-screen estimate only
+        self.preview_seq = None
         self.overlay = ([], [])     # openings, capacitor candidates
         self.buffers = {}           # box id -> [candidate]
         self.pending = []           # boxes awaiting a verdict
@@ -230,6 +276,7 @@ class Session:
             if t_src - done_time > self.MAX_BLIND_S:
                 with self.lock:
                     self._fault(f'Tracker overload: {t_src - done_time:.1f}s of video not examined')
+                done_time = t_src
                 continue
             start = time.perf_counter()
             found = A.openings(self.box, im)
@@ -284,14 +331,37 @@ class Session:
                     self._settle()
                     if self.ended:
                         return
-                    self.work.wait(.05)
-                    continue
+                    if not self.life.continuous:
+                        self.work.wait(.05)
+                        continue
+            if item is None:                # idle: count what is visible right now
+                if not self._preview():
+                    time.sleep(.05)
+                continue
+            with self.lock:
                 track, view = item
                 self.busy = track.id
             self._analyse(track, view)
             with self.lock:
                 self.busy = None
                 self._settle()
+
+    def _preview(self):
+        """Count the box in view for the screen. Never used for PASS/UNCERTAIN."""
+        with self.lock:
+            latest, found = self.latest, self.overlay[0]
+        if not latest or not found or latest[0] == self.preview_seq:
+            return False
+        seq, _, im, _ = latest
+        o = max(found, key=lambda x: cv2.contourArea(x.quad))
+        if self.roi:
+            self.roi.quad = o.quad
+        sample, cs = A.observation(self.cap, im, o, seq, self.source.fps, 1280, .6)
+        self.preview_seq = seq
+        with self.lock:
+            self.now_count = (sample['supported'], sample['raw'], time.monotonic())
+            self.overlay = (self.overlay[0], cs)
+        return True
 
     def _align(self, track, im, o):
         self.align_state = None
@@ -356,7 +426,8 @@ class Session:
 
     def _watchdog(self):
         with self.lock:
-            if time.monotonic() - self.last_wall > self.STALL_S:
+            limit = self.STALL_S if self.latest else self.OPEN_S
+            if time.monotonic() - self.last_wall > limit:
                 self._fault('Stream interrupted: no new frame')
                 self.ended = True
             self._settle()
@@ -395,7 +466,8 @@ class Session:
                 simulation=True, frame=self.latest[0] if self.latest else 0, total=self.source.total,
                 box_id=self.life.track.id if self.life.track else None,
                 conveyor='STOP' if stop else 'RUNNING' if self.phase == 'running' else 'IDLE',
-                stop_requested=stop, faults=list(self.life.faults), records=records,
+                stop_requested=stop, faults=list(self.life.faults)[-5:], records=records,
+                continuous=self.life.continuous, glimpses_ignored=self.life.ignored,
                 inspected=len(records), passed=passed, uncertain=len(records) - passed,
                 pending=len(self.pending), source_fps=round(self.source.fps * self.source.speed, 1),
                 camera_fps=rate(self.times['capture']), track_fps=rate(self.times['track']),
@@ -404,6 +476,30 @@ class Session:
                 decision_latency_s=records[-1]['decision_latency_s'] if records else None,
                 deadline_s=round(self.deadline, 2), roi=bool(self.roi),
                 sample=getattr(self, 'sample', None), **dict(self.stats))
+
+    def banner(self):
+        """Plain-language detection status drawn on the video, with its BGR colour."""
+        found = self.overlay[0]
+        if self.life.stopped:
+            return 'STOPPED - not detecting. Press Stop, then Start', (0, 0, 220)
+        if not found:
+            last = self.life.records[-1] if self.life.records else None
+            if last and self.life.continuous:
+                return (f"NO BOX - last: box {last['box_id']} {last['status']}",
+                        (0, 140, 0) if last['status'] == 'PASS' else (0, 120, 220))
+            return 'NO BOX DETECTED', (80, 80, 80)
+        if self.life.continuous and self.now_count and time.monotonic() - self.now_count[2] < 3:
+            sure, raw, _ = self.now_count
+            if found[0].full:
+                return f'COUNT NOW: {sure} sure, {raw} possible (estimate)', (0, 140, 0)
+            return f'COUNT NOW: {sure} sure, {raw} possible - box not fully in view', (0, 120, 220)
+        if len(found) > 1:
+            return 'MORE THAN ONE BOX SEEN', (0, 120, 220)
+        if not found[0].full:
+            return 'BOX SEEN - fit the whole box in view', (0, 120, 220)
+        t = self.life.track
+        seen = t.observations[-1]['supported'] if t and t.observations else None
+        return ('FULL BOX - counting...' if seen is None else f'FULL BOX - last frame count: {seen}'), (0, 140, 0)
 
     def jpeg(self):
         if not self.latest:
@@ -416,8 +512,11 @@ class Session:
         for c in cs:
             cv2.circle(v, (round(c.x), round(c.y)), round(c.r),
                        (60, 210, 60) if c.supported else (0, 170, 255), 1)
-        label = 'STOP' if self.life.stopped else 'SIMULATION'
-        cv2.putText(v, f'{label} | overlay is from the last analysed frame', (6, 22), 0, .55, (0, 255, 255), 2)
         if v.shape[1] > 960:
             v = cv2.resize(v, (960, round(v.shape[0] * 960 / v.shape[1])))
+        text, colour = self.banner()
+        (tw, th), _ = cv2.getTextSize(text, 0, 1, 2)
+        scale = min(1.0, (v.shape[1] - 20) / tw)
+        cv2.rectangle(v, (0, 0), (v.shape[1], th + 24), colour, -1)
+        cv2.putText(v, text, (10, th + 10), 0, scale, (255, 255, 255), 2)
         return cv2.imencode('.jpg', v, [cv2.IMWRITE_JPEG_QUALITY, 75])[1].tobytes()

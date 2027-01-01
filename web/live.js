@@ -9,10 +9,11 @@ async function req(path,body){
 function update(s){
   const busy=s.phase==="loading"||s.phase==="running";
   $("start").disabled=busy;$("stop").disabled=!busy;$("source").disabled=busy;
-  $("speed").disabled=busy||$("source").value==="webcam";
+  $("speed").disabled=busy||!!$("source").value.match(/^(webcam|phone)/);
+  $("url").disabled=busy;
   if(s.run_id&&s.run_id!==run&&s.frame){run=s.run_id;$("feed").src="/api/live/stream?run="+run;}
   text("conveyor",s.conveyor||"IDLE");$("conveyor").className=s.conveyor==="STOP"?"stop":s.conveyor==="RUNNING"?"pass":"muted";
-  text("phase",s.phase==="loading"?"Loading models…":s.phase==="running"?"Inspecting":s.phase==="complete"?"Stream ended":"Ready");
+  text("phase",s.phase==="loading"?"Loading models…":s.phase==="running"?(s.frame?"Inspecting":"Opening source…"):s.phase==="complete"?"Stream ended":"Ready");
   text("inspected",s.inspected||0);text("passed",s.passed||0);text("uncertain",s.uncertain||0);
   text("boxid",s.box_id?"Current box ID "+s.box_id:"No box in view");
   for(const k of ["camera_fps","track_fps","inference_fps","box_ms","capacitor_ms","processing_latency_ms","decision_latency_s","deadline_s"])text(k,s[k]);
@@ -29,9 +30,10 @@ async function poll(){
   setTimeout(poll,400);
 }
 $("start").onclick=async()=>{
-  $("start").disabled=true;text("notice","");
-  try{await req("/api/live/start",{source:$("source").value,speed:Number($("speed").value)});}
+  $("start").disabled=true;text("notice","");$("feed").src="/preview.jpg";
+  try{await req("/api/live/start",{source:$("source").value,speed:Number($("speed").value),url:$("url").value});}
   catch(e){text("notice",e.message);}
 };
+$("source").onchange=()=>{$("url").hidden=$("source").value!=="phone";};
 $("stop").onclick=async()=>{try{await req("/api/live/stop",{});}catch(e){text("notice",e.message);}};
 poll();

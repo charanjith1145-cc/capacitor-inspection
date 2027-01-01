@@ -73,6 +73,25 @@ class LiveTests(unittest.TestCase):
         self.assertEqual([r['status'] for r in s['records']], ['PASS', 'UNCERTAIN'])
         self.assertEqual(s['conveyor'], 'STOP')
 
+    def test_continuous_mode_keeps_inspecting_after_a_short_box(self):
+        s = run([50, 49, 50], continuous=True)
+        self.assertEqual([r['status'] for r in s['records']], ['PASS', 'UNCERTAIN', 'PASS'])
+        self.assertEqual(s['stop_requested'], False)
+
+    def test_continuous_mode_ignores_glimpses_and_small_background_shapes(self):
+        life = live.Lifecycle(5, lambda *a: self.fail('glimpse was judged'))
+        life.continuous = True
+        def shape(x, w, full):
+            q = np.float32([[x, 80], [x + w, 80], [x + w, 80 + w / 2], [x, 80 + w / 2]])
+            return A.Opening(q, .9, full, '', (x + w / 2, 80 + w / 4), (False,) * 4, (x, 80, x + w, 80 + w / 2))
+        for i in range(8):
+            life.update(i, [shape(10, 60, False)], (480, 640))
+        for i in range(8, 30):
+            life.update(i, [], (480, 640))
+        self.assertEqual((life.track, life.records, life.ignored), (None, [], 1))
+        t = life.update(31, [shape(200, 200, True), shape(20, 40, False)], (480, 640))
+        self.assertFalse(t.ambiguous)
+
     def test_missed_deadline_stops(self):
         s = run([50], deadline_s=-1)
         self.assertEqual(s['records'][0]['status'], 'UNCERTAIN')
@@ -91,6 +110,7 @@ class LiveTests(unittest.TestCase):
         class Broken:
             def isOpened(self): return True
             def get(self, _): return 30
+            def set(self, *_): return True
             def read(self): return False, None
             def release(self): pass
         with mock.patch.object(cv2, 'VideoCapture', lambda *_: Broken()):
