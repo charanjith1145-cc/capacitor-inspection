@@ -26,11 +26,32 @@ class FusionTests(unittest.TestCase):
         self.assertEqual((len(m.confirmed()), m.verdict()[0]), (50, 'PASS'))
 
     def test_never_seen_together_stops(self):
+        # every capacitor is seen in 9 of 10 frames, but no single frame shows all 50
         m = BoxMemory()
-        for _ in range(8):
-            feed(m, GRID[:5] + GRID[6:])
-            feed(m, GRID[:44] + GRID[45:])
+        for _ in range(2):
+            for k in range(10):
+                feed(m, GRID[:k] + GRID[k + 1:])
         self.assertEqual((len(m.confirmed()), m.verdict()[0]), (50, 'UNCERTAIN'))
+
+    def test_confirmed_needs_8_detections_in_10_frames(self):
+        def confirmed(seen_in_10):
+            m = BoxMemory()
+            for k in range(10):
+                feed(m, GRID[:49] + ([GRID[49]] if k < seen_in_10 else []))
+            return len(m.confirmed())
+        self.assertEqual([confirmed(n) for n in (5, 7, 8, 10)], [49, 49, 50, 50])
+
+    def test_scattered_sightings_are_not_confirmed(self):
+        m = BoxMemory()
+        for k in range(30):       # seen every third frame: 10 of 30, never 8 within 10
+            feed(m, GRID[:49] + ([GRID[49]] if k % 3 == 0 else []))
+        self.assertEqual(len(m.confirmed()), 49)
+
+    def test_confirmed_stays_while_hidden(self):
+        m = BoxMemory()
+        feed(m, GRID, 8)
+        feed(m, GRID[:49], 20)
+        self.assertEqual((len(m.confirmed()), len(m.retained())), (50, 1))
 
     def test_whole_row_hidden_never_passes(self):
         # Known limitation: a regular grid can register one row off and under-count.

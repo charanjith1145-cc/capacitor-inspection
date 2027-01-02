@@ -8,31 +8,21 @@ confidence and three-frame verification. The original Git repo is unchanged.
 
 ## Start on Windows
 
-Extract this ZIP into a new directory and open the extracted
-`capacitor_dashboard` folder in VS Code. In the terminal run:
+Open the `capacitor_dashboard` folder in VS Code. In the terminal run:
 
 ```powershell
-python dashboard.py
+python phase3\demo.py
 ```
 
-The browser opens http://127.0.0.1:8765 automatically. If it does not,
+The browser opens http://127.0.0.1:8766 automatically. If it does not,
 open that address yourself. Alternatively double-click START_DASHBOARD.bat.
-If imports fail, run `python -m pip install -r requirements.txt` using
-the same Python environment where the previous tests worked.
+If imports fail, run `python -m pip install -r requirements.txt`.
 
-Choose the confirmed 50 sample or the suspected underfilled sample,
-then click Start inspection. Choose Upload video to select another
-recording (up to 150 MB). Uploaded videos and JSON reports are saved locally
-in uploads/ and results/. Run one inspection at a time. The dashboard
-is bound to localhost only. Press Ctrl+C in the terminal to stop it.
-
-Click Count evidence to view a retained annotated count frame. For a completed
-PASS, this shows an actually observed clean 50-count frame.
-The image shows the newest annotated sampled frame, not continuous
-real-time camera footage. Raw/supported counts are frame-level evidence,
-not final verified counts. Only the completed PASS has a verified count.
-UNCERTAIN and faults request a simulated stop; the remaining video is
-decoded but no new boxes are inspected after a stop.
+Choose a source (recorded videos, two-box sequences or Live Webcam), then
+click Start. Press Ctrl+C in the terminal to stop it. The dashboard is bound
+to localhost only. See phase3/README.md for what it shows and its limits.
+The earlier single-page dashboard (`dashboard.py`) was removed; it is still in
+git history and in ../capacitor_dashboard_baseline_backup.
 
 ## Limitations
 
@@ -48,10 +38,6 @@ slightly different library versions.
 
 ## Live conveyor simulation (experimental)
 
-Run `python dashboard.py`, open http://127.0.0.1:8765/live. Videos play at
-0.5x-2x (webcam optional) while inference runs in separate threads. Code:
-live.py, tests: test_live.py, timing runs: experiments/live_test.py.
-Known limit: on the i7-7500U live mode inspects too few views, so the confirmed
-50 box is usually UNCERTAIN. Use the recorded inspection page for results.
-ROI cropping (`"roi": true` in the start request) is faster but changes counts;
-not validated. Not production ready.
+live.py provides the asynchronous capture/tracking/inspection threads that the
+Live Webcam option in phase3/demo.py uses. Tests: test_live.py, timing runs:
+experiments/live_test.py. Not production ready.

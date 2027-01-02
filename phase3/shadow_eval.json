@@ -1,0 +1,701 @@
+{
+ "table": {
+  "50_arranged": {
+   "split": "tune",
+   "truth": 50,
+   "frames": 81,
+   "original_verdict": "PASS",
+   "original_count": 50,
+   "proposed_count": 50,
+   "proposed_verdict": "PASS",
+   "conflicts": [],
+   "confidence": 1.0,
+   "min_neighbour": 0.843,
+   "hole_count": 0,
+   "hole_radius": 0.439,
+   "coverage": 0.631,
+   "scale_ratio": 9.76,
+   "layout": {
+    "regular": false
+   },
+   "frames_with_large": 0.0,
+   "frames_with_small": 0.0,
+   "dup_tracks": 0,
+   "check_ms_median": 0.48,
+   "check_ms_p95": 0.93
+  },
+  "50_fast": {
+   "split": "tune",
+   "truth": 50,
+   "frames": 32,
+   "original_verdict": "PASS",
+   "original_count": 50,
+   "proposed_count": 50,
+   "proposed_verdict": "PASS",
+   "conflicts": [],
+   "confidence": 1.0,
+   "min_neighbour": 0.886,
+   "hole_count": 0,
+   "hole_radius": 0.23,
+   "coverage": 0.778,
+   "scale_ratio": 9.59,
+   "layout": {
+    "regular": true,
+    "lines": 5,
+    "counts": [
+     10,
+     10,
+     10,
+     10,
+     10
+    ],
+    "shortfall": 0,
+    "gaps": 0
+   },
+   "frames_with_large": 0.062,
+   "frames_with_small": 0.0,
+   "dup_tracks": 0,
+   "check_ms_median": 0.34,
+   "check_ms_p95": 0.62
+  },
+  "49_jumbled": {
+   "split": "tune",
+   "truth": 49,
+   "frames": 91,
+   "original_verdict": "UNCERTAIN",
+   "original_count": 49,
+   "proposed_count": 49,
+   "proposed_verdict": "STOP",
+   "conflicts": [
+    "columns"
+   ],
+   "confidence": 0.8,
+   "min_neighbour": 0.815,
+   "hole_count": 0,
+   "hole_radius": 0.383,
+   "coverage": 0.611,
+   "scale_ratio": 9.51,
+   "layout": {
+    "regular": true,
+    "lines": 5,
+    "counts": [
+     10,
+     9,
+     10,
+     10,
+     10
+    ],
+    "shortfall": 1,
+    "gaps": 0
+   },
+   "frames_with_large": 0.022,
+   "frames_with_small": 0.066,
+   "dup_tracks": 0,
+   "check_ms_median": 0.35,
+   "check_ms_p95": 0.75
+  },
+  "49_jumbled_fast": null,
+  "48_jumbled": {
+   "split": "tune",
+   "truth": 48,
+   "frames": 90,
+   "original_verdict": "UNCERTAIN",
+   "original_count": 47,
+   "proposed_count": 47,
+   "proposed_verdict": "STOP",
+   "conflicts": [
+    "holes",
+    "columns"
+   ],
+   "confidence": 0.6,
+   "min_neighbour": 0.84,
+   "hole_count": 1,
+   "hole_radius": 0.477,
+   "coverage": 0.592,
+   "scale_ratio": 9.36,
+   "layout": {
+    "regular": true,
+    "lines": 5,
+    "counts": [
+     9,
+     9,
+     9,
+     10,
+     10
+    ],
+    "shortfall": 3,
+    "gaps": 1
+   },
+   "frames_with_large": 0.144,
+   "frames_with_small": 0.011,
+   "dup_tracks": 0,
+   "check_ms_median": 0.37,
+   "check_ms_p95": 0.94
+  },
+  "48_jumbled_fast": {
+   "split": "tune",
+   "truth": 48,
+   "frames": 12,
+   "original_verdict": "UNCERTAIN",
+   "original_count": 45,
+   "proposed_count": 45,
+   "proposed_verdict": "STOP",
+   "conflicts": [
+    "holes"
+   ],
+   "confidence": 0.8,
+   "min_neighbour": 0.861,
+   "hole_count": 1,
+   "hole_radius": 0.618,
+   "coverage": 0.568,
+   "scale_ratio": 9.74,
+   "layout": {
+    "regular": false
+   },
+   "frames_with_large": 0.333,
+   "frames_with_small": 0.083,
+   "dup_tracks": 0,
+   "check_ms_median": 0.43,
+   "check_ms_p95": 0.5
+  },
+  "49_arranged": {
+   "split": "validate",
+   "truth": 49,
+   "frames": 78,
+   "original_verdict": "UNCERTAIN",
+   "original_count": 49,
+   "proposed_count": 49,
+   "proposed_verdict": "STOP",
+   "conflicts": [],
+   "confidence": 1.0,
+   "min_neighbour": 0.824,
+   "hole_count": 0,
+   "hole_radius": 0.445,
+   "coverage": 0.615,
+   "scale_ratio": 9.69,
+   "layout": {
+    "regular": false
+   },
+   "frames_with_large": 0.0,
+   "frames_with_small": 0.0,
+   "dup_tracks": 0,
+   "check_ms_median": 0.35,
+   "check_ms_p95": 0.6
+  },
+  "49_fast": {
+   "split": "validate",
+   "truth": 49,
+   "frames": 14,
+   "original_verdict": "UNCERTAIN",
+   "original_count": 49,
+   "proposed_count": 49,
+   "proposed_verdict": "STOP",
+   "conflicts": [],
+   "confidence": 1.0,
+   "min_neighbour": 0.858,
+   "hole_count": 0,
+   "hole_radius": 0.427,
+   "coverage": 0.605,
+   "scale_ratio": 9.98,
+   "layout": {
+    "regular": false
+   },
+   "frames_with_large": 0.071,
+   "frames_with_small": 0.0,
+   "dup_tracks": 0,
+   "check_ms_median": 0.33,
+   "check_ms_p95": 0.56
+  },
+  "50_jumbled": {
+   "split": "held-out",
+   "truth": 50,
+   "frames": 48,
+   "original_verdict": "UNCERTAIN",
+   "original_count": 50,
+   "proposed_count": 50,
+   "proposed_verdict": "STOP",
+   "conflicts": [],
+   "confidence": 1.0,
+   "min_neighbour": 0.879,
+   "hole_count": 0,
+   "hole_radius": 0.223,
+   "coverage": 0.784,
+   "scale_ratio": 9.48,
+   "layout": {
+    "regular": true,
+    "lines": 5,
+    "counts": [
+     10,
+     10,
+     10,
+     10,
+     10
+    ],
+    "shortfall": 0,
+    "gaps": 0
+   },
+   "frames_with_large": 0.062,
+   "frames_with_small": 0.146,
+   "dup_tracks": 0,
+   "check_ms_median": 0.43,
+   "check_ms_p95": 0.74
+  },
+  "50_jumbled_fast": {
+   "split": "held-out",
+   "truth": 50,
+   "frames": 18,
+   "original_verdict": "UNCERTAIN",
+   "original_count": 47,
+   "proposed_count": 47,
+   "proposed_verdict": "STOP",
+   "conflicts": [
+    "size",
+    "holes"
+   ],
+   "confidence": 0.6,
+   "min_neighbour": 0.79,
+   "hole_count": 1,
+   "hole_radius": 0.543,
+   "coverage": 0.701,
+   "scale_ratio": 9.61,
+   "layout": {
+    "regular": false
+   },
+   "frames_with_large": 0.833,
+   "frames_with_small": 0.0,
+   "dup_tracks": 0,
+   "check_ms_median": 0.34,
+   "check_ms_p95": 0.5
+  },
+  "48_arranged": {
+   "split": "held-out",
+   "truth": 48,
+   "frames": 82,
+   "original_verdict": "UNCERTAIN",
+   "original_count": 48,
+   "proposed_count": 48,
+   "proposed_verdict": "STOP",
+   "conflicts": [
+    "holes"
+   ],
+   "confidence": 0.8,
+   "min_neighbour": 0.871,
+   "hole_count": 1,
+   "hole_radius": 0.525,
+   "coverage": 0.598,
+   "scale_ratio": 9.59,
+   "layout": {
+    "regular": false
+   },
+   "frames_with_large": 0.0,
+   "frames_with_small": 0.0,
+   "dup_tracks": 0,
+   "check_ms_median": 0.33,
+   "check_ms_p95": 0.59
+  },
+  "48_fast": {
+   "split": "held-out",
+   "truth": 48,
+   "frames": 21,
+   "original_verdict": "UNCERTAIN",
+   "original_count": 48,
+   "proposed_count": 48,
+   "proposed_verdict": "STOP",
+   "conflicts": [
+    "holes"
+   ],
+   "confidence": 0.8,
+   "min_neighbour": 0.894,
+   "hole_count": 1,
+   "hole_radius": 0.491,
+   "coverage": 0.605,
+   "scale_ratio": 9.62,
+   "layout": {
+    "regular": false
+   },
+   "frames_with_large": 0.0,
+   "frames_with_small": 0.0,
+   "dup_tracks": 0,
+   "check_ms_median": 0.46,
+   "check_ms_p95": 0.94
+  }
+ },
+ "methods": {
+  "size": {
+   "tune": {
+    "flags_on_50": "0/2",
+    "flags_on_short": "0/3"
+   },
+   "validate": {
+    "flags_on_50": "0/0",
+    "flags_on_short": "0/2"
+   },
+   "held-out": {
+    "flags_on_50": "1/2",
+    "flags_on_short": "0/2"
+   },
+   "all": {
+    "flags_on_50": "1/4",
+    "flags_on_short": "0/7"
+   }
+  },
+  "duplicate": {
+   "tune": {
+    "flags_on_50": "0/2",
+    "flags_on_short": "0/3"
+   },
+   "validate": {
+    "flags_on_50": "0/0",
+    "flags_on_short": "0/2"
+   },
+   "held-out": {
+    "flags_on_50": "0/2",
+    "flags_on_short": "0/2"
+   },
+   "all": {
+    "flags_on_50": "0/4",
+    "flags_on_short": "0/7"
+   }
+  },
+  "holes": {
+   "tune": {
+    "flags_on_50": "0/2",
+    "flags_on_short": "2/3"
+   },
+   "validate": {
+    "flags_on_50": "0/0",
+    "flags_on_short": "0/2"
+   },
+   "held-out": {
+    "flags_on_50": "1/2",
+    "flags_on_short": "2/2"
+   },
+   "all": {
+    "flags_on_50": "1/4",
+    "flags_on_short": "4/7"
+   }
+  },
+  "columns": {
+   "tune": {
+    "flags_on_50": "0/2",
+    "flags_on_short": "2/3"
+   },
+   "validate": {
+    "flags_on_50": "0/0",
+    "flags_on_short": "0/2"
+   },
+   "held-out": {
+    "flags_on_50": "0/2",
+    "flags_on_short": "0/2"
+   },
+   "all": {
+    "flags_on_50": "0/4",
+    "flags_on_short": "2/7"
+   }
+  },
+  "scale": {
+   "tune": {
+    "flags_on_50": "0/2",
+    "flags_on_short": "0/3"
+   },
+   "validate": {
+    "flags_on_50": "0/0",
+    "flags_on_short": "0/2"
+   },
+   "held-out": {
+    "flags_on_50": "0/2",
+    "flags_on_short": "0/2"
+   },
+   "all": {
+    "flags_on_50": "0/4",
+    "flags_on_short": "0/7"
+   }
+  }
+ },
+ "synthetic": {
+  "49 + duplicate outline at 0.60 D (60% of frames)": {
+   "truth": 49,
+   "runs": [
+    {
+     "count": 49,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": []
+    },
+    {
+     "count": 49,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": []
+    },
+    {
+     "count": 49,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": []
+    },
+    {
+     "count": 49,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": []
+    },
+    {
+     "count": 49,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": []
+    }
+   ],
+   "existing_false_pass": 0,
+   "shadow_false_pass": 0,
+   "flagged": 0,
+   "by_check": {
+    "size": 0,
+    "duplicate": 0,
+    "holes": 0,
+    "columns": 0,
+    "scale": 0
+   }
+  },
+  "49 + duplicate outline at 0.65 D (60% of frames)": {
+   "truth": 49,
+   "runs": [
+    {
+     "count": 49,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": []
+    },
+    {
+     "count": 49,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": []
+    },
+    {
+     "count": 49,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": []
+    },
+    {
+     "count": 49,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": []
+    },
+    {
+     "count": 49,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": []
+    }
+   ],
+   "existing_false_pass": 0,
+   "shadow_false_pass": 0,
+   "flagged": 0,
+   "by_check": {
+    "size": 0,
+    "duplicate": 0,
+    "holes": 0,
+    "columns": 0,
+    "scale": 0
+   }
+  },
+  "49 + duplicate outline at 0.75 D (60% of frames)": {
+   "truth": 49,
+   "runs": [
+    {
+     "count": 49,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": []
+    },
+    {
+     "count": 49,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": []
+    },
+    {
+     "count": 49,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": []
+    },
+    {
+     "count": 49,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": []
+    },
+    {
+     "count": 49,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": []
+    }
+   ],
+   "existing_false_pass": 0,
+   "shadow_false_pass": 0,
+   "flagged": 0,
+   "by_check": {
+    "size": 0,
+    "duplicate": 0,
+    "holes": 0,
+    "columns": 0,
+    "scale": 0
+   }
+  },
+  "50 with two neighbours merged into one circle": {
+   "truth": 50,
+   "runs": [
+    {
+     "count": 49,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": [
+      "size"
+     ]
+    },
+    {
+     "count": 49,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": [
+      "size"
+     ]
+    },
+    {
+     "count": 49,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": [
+      "size"
+     ]
+    },
+    {
+     "count": 49,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": [
+      "size"
+     ]
+    },
+    {
+     "count": 49,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": [
+      "size"
+     ]
+    }
+   ],
+   "existing_false_pass": 0,
+   "shadow_false_pass": 0,
+   "flagged": 5,
+   "by_check": {
+    "size": 5,
+    "duplicate": 0,
+    "holes": 0,
+    "columns": 0,
+    "scale": 0
+   }
+  },
+  "50 + a 51st capacitor": {
+   "truth": 51,
+   "runs": [
+    {
+     "count": 51,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": []
+    },
+    {
+     "count": 51,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": []
+    },
+    {
+     "count": 51,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": []
+    },
+    {
+     "count": 51,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": []
+    },
+    {
+     "count": 51,
+     "verdict": "UNCERTAIN",
+     "proposed": "STOP",
+     "conflicts": []
+    }
+   ],
+   "existing_false_pass": 0,
+   "shadow_false_pass": 0,
+   "flagged": 0,
+   "by_check": {
+    "size": 0,
+    "duplicate": 0,
+    "holes": 0,
+    "columns": 0,
+    "scale": 0
+   }
+  },
+  "ghost in the empty slot of a 49 box": [
+   {
+    "rate": 0.5,
+    "existing_pass": "0/5",
+    "shadow_flagged": "0/5"
+   },
+   {
+    "rate": 0.8,
+    "existing_pass": "0/5",
+    "shadow_flagged": "0/5"
+   },
+   {
+    "rate": 1.0,
+    "existing_pass": "0/5",
+    "shadow_flagged": "0/5"
+   }
+  ],
+  "consecutive boxes (50 then 49)": {
+   "first": [
+    50,
+    "PASS"
+   ],
+   "second": [
+    49,
+    "STOP",
+    []
+   ]
+  }
+ },
+ "defaults": {
+  "checks": [
+   "size",
+   "duplicate",
+   "holes",
+   "columns",
+   "scale"
+  ],
+  "size_tol": 0.25,
+  "min_circles": 20,
+  "size_frame_share": 0.5,
+  "dup_dist": 0.7,
+  "hole_frac": 0.45,
+  "occupy": 0.46,
+  "gap_ratio": 1.6,
+  "scale_range": [
+   9.0,
+   10.8
+  ],
+  "grid": 0.2
+ }
+}

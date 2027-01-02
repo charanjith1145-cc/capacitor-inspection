@@ -1,4 +1,4 @@
 @echo off
 cd /d "%~dp0"
-python dashboard.py
+python phase3\demo.py
 pause

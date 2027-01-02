@@ -13,8 +13,8 @@ import cv2, numpy as np
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 from box_replay import verify
 
-CONFIRM_HITS = 5        # separate full frames
-CONFIRM_RATE = .30      # share of frames since first seen
+CONFIRM_HITS = 8        # detected (green) in this many ...
+CONFIRM_WINDOW = 10     # ... of any 10 consecutive full-box frames; once confirmed it stays confirmed
 UNRESOLVED_HITS = 3     # a tentative position seen this often makes the box uncertain
 MIN_FRAMES = 8          # full frames needed before any PASS
 EXPECTED = 50
@@ -114,16 +114,19 @@ class BoxMemory:
                 # A second outline on a capacitor already seen in this frame is a duplicate.
                 if any(np.linalg.norm(p - o['pos']) < 1.2 * self.radius for o in self.tracks):
                     continue
-                t = dict(id=self.next_id, pos=p.copy(), hits=0, first=self.frames, last=0, confirmed=False)
+                t = dict(id=self.next_id, pos=p.copy(), hits=0, first=self.frames, last=0, confirmed=False, seen=[])
                 self.next_id += 1
                 self.tracks.append(t)
                 assigned[j] = t
             t['hits'] += 1
             t['last'] = self.frames
+            t['seen'].append(self.frames)
             t['pos'] = t['pos'] + (p - t['pos']) / min(t['hits'], 15)
         for t in list(self.tracks):
-            age = self.frames - t['first'] + 1
-            t['confirmed'] = t['hits'] >= CONFIRM_HITS and t['hits'] / age >= CONFIRM_RATE
+            seen = t['seen']
+            if not t['confirmed'] and len(seen) >= CONFIRM_HITS:
+                t['confirmed'] = any(seen[i + CONFIRM_HITS - 1] - seen[i] < CONFIRM_WINDOW
+                                     for i in range(len(seen) - CONFIRM_HITS + 1))
             if t['hits'] < 3 and self.frames - t['last'] > 10:
                 self.tracks.remove(t)       # isolated flicker
         return [assigned.get(j) for j in range(len(detections))]

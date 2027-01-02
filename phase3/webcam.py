@@ -4,50 +4,63 @@ live.py supplies the capture / tracker / inspector threads and its limits
 (1 s unexamined video, 2 s without a frame, 4 s to decide after exit).
 Simulation only: no conveyor hardware.
 """
-import threading, time
+import ipaddress, threading, time
+from pathlib import Path
+from urllib.parse import urlsplit
 import cv2, numpy as np
 import live
 from evidence import extract, dedup
 from fusion import BoxMemory
+from shadow_verify import ShadowVerifier, log as shadow_log
 
-OPEN_S = 20.0           # a camera may take this long to deliver its first frame
+SHADOW_DIR = Path(__file__).resolve().parent / 'shadow_log'
+
+
+
+def phone_url(text):
+    """Accept only an http stream on the local network, e.g. 192.168.1.5:8080 (IP Webcam app)."""
+    if not isinstance(text, str) or not text.strip():
+        raise ValueError('Enter the address shown by IP Webcam')
+    text = text.strip()
+    u = urlsplit(text if '://' in text else 'http://' + text)
+    try:
+        ip = ipaddress.ip_address(u.hostname or '')
+        port = u.port or 8080
+    except ValueError:
+        raise ValueError('Address must look like 192.168.1.5:8080')
+    if u.scheme != 'http' or not ip.is_private or u.username:
+        raise ValueError('Use a local network http address without a login')
+    return f'http://{ip}:{port}/video'
 
 
 class Camera(live.CameraSource):
+    """live.CameraSource (USB camera number or phone stream URL) that reports when it is released."""
     def __init__(self, index):
         super().__init__(index)
         self.released = threading.Event()
 
     def frames(self, stop):
-        cap = cv2.VideoCapture(self.index)
         try:
-            if not cap.isOpened():
-                raise IOError('Camera could not be opened')
-            cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
-            cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
-            start, n = None, 0
-            while not stop.is_set():
-                ok, im = cap.read()
-                if not ok:
-                    raise IOError('Camera disconnected: frame read failed')
-                start = start or time.monotonic()
-                n += 1
-                yield n, time.monotonic() - start, im
+            yield from super().frames(stop)
         finally:
-            cap.release()
             self.released.set()
 
 
 class Lifecycle(live.Lifecycle):
     def __init__(self, on_exit):
         super().__init__(5, on_exit)
-        self.memory = {}
+        self.memory, self.why = {}, {}
+        self.hook = None        # called with (track, memory, record) after each verdict; shadow mode only
 
     def update(self, frame, found, shape):
         track = super().update(frame, found, shape)
         t = self.track
+        if t and t.ambiguous and t.id not in self.why:    # say what made the identity unsure
+            self.why[t.id] = ('more than one box-like shape in view at once: another box or a background object. '
+                              'Keep one box in view until it has fully left') if len(found) > 1 else \
+                'the box jumped too far between frames (moved fast or was swapped)'
         # A box lifted or swapped out of view would otherwise hand its evidence to the next one.
-        if not found and t and t.result is None and not t.exit_seen and t.missed >= self.gap:
+        if not self.continuous and not found and t and t.result is None and not t.exit_seen and t.missed >= self.gap:
             self.faults.append('Box left view before a verified exit')
         return track
 
@@ -56,7 +69,7 @@ class Lifecycle(live.Lifecycle):
         m = self.memory.get(t.id) or BoxMemory()
         status, reason = m.verdict()
         if t.ambiguous:
-            status, reason = 'UNCERTAIN', 'box identity ambiguous'
+            status, reason = 'UNCERTAIN', 'box identity ambiguous: ' + self.why.get(t.id, 'unknown cause')
         elif not job['exit_seen']:
             status, reason = 'UNCERTAIN', 'box exit not verified'
         if failure:
@@ -65,15 +78,27 @@ class Lifecycle(live.Lifecycle):
                         frames=m.frames, stop_requested=status != 'PASS',
                         decision_latency_s=round(time.monotonic() - job['exited'], 2))
         self.records.append(t.result)
+        if self.hook:
+            self.hook(t, m, t.result)
         return t.result
 
 
 class Session(live.Session):
     MAX_BUFFER = 2          # full views waiting for the capacitor model
 
-    def __init__(self, source, box_model, cap_model, draw, **kw):
+    def __init__(self, source, box_model, cap_model, draw, continuous=False, shadow=False, shadow_cfg=None, **kw):
         super().__init__(source, box_model, cap_model, **kw)
         self.life = Lifecycle(self._on_exit)
+        if isinstance(source, live.CameraSource):
+            self.STRIDE = 1         # a phone stream can arrive at 2-5 fps: examine every frame that does arrive
+        # Off by default: an uncertain box latches a stop. On (camera only): each box gets its
+        # own verdict and the simulated conveyor keeps running (from the live-camera pull request).
+        self.life.continuous = continuous
+        # Shadow verification (phase3/shadow_verify.py): logs extra evidence, never changes a verdict.
+        self.shadow, self.shadow_cfg, self.shadow_ms, self.shadow_errors = shadow, shadow_cfg, [], []
+        self.shadow_v, self.shadow_records = {}, []
+        if shadow:
+            self.life.hook = self._shadow_done
         self.draw = draw
         self.analysed = None        # the frame that was counted, with its own circles
 
@@ -109,11 +134,29 @@ class Session(live.Session):
             self.analysed = dict(image=image, seq=view['seq'], box_id=track.id, wall=view['wall'],
                                  current=sum(d[3] for d in dets), confirmed=len(memory.confirmed()),
                                  retained=len(memory.retained()))
+        if self.shadow:
+            self._shadow_update(track.id, memory, quad, dets)
 
-    def _watchdog(self):
-        if self.latest is None and time.monotonic() - self.last_wall < OPEN_S:
-            return
-        super()._watchdog()
+    def _shadow_update(self, box_id, memory, quad, dets):
+        try:                        # the extra checks must never be able to break the inspection
+            v = self.shadow_v.setdefault(box_id, ShadowVerifier(self.shadow_cfg))
+            v.update(memory, quad, dets)
+            self.shadow_ms.append(v.ms[-1])
+        except Exception as e:
+            self.shadow_errors.append(f'update: {e}')
+
+    def _shadow_done(self, track, memory, record):
+        try:
+            v = self.shadow_v.pop(track.id, None) or ShadowVerifier(self.shadow_cfg)
+            out = dict(box_id=track.id, run=self.run_id, source=self.source.name, **v.summary(memory, record['status']))
+            self.shadow_records.append(out)
+            SHADOW_DIR.mkdir(exist_ok=True)
+            shadow_log(SHADOW_DIR / f'live_{self.run_id}.jsonl', out)
+        except Exception as e:
+            self.shadow_errors.append(f'summary: {e}')
+
+    def _preview(self):
+        return False        # live.py's idle estimate is not used: every full view goes through fusion
 
     def snapshot(self):
         """(dashboard fields, latest camera frame, analysed frame)."""
@@ -125,10 +168,14 @@ class Session(live.Session):
             record = base['records'][-1] if base['records'] else None
             if self.life.faults:        # show the first cause, not its consequences
                 record = dict(box_id=box_id or '-', status='STOP', reason=self.life.faults[0])
-            conveyor = base['conveyor'] if self.phase != 'loading' else 'STARTING'
+            conveyor = 'STARTING' if self.phase == 'loading' else 'STOP' if self.phase == 'complete' else base['conveyor']
+            status, level = self.banner()
+            if status.startswith('FULL BOX') and same:
+                status = f"FULL BOX - last counted frame: {a['current']}"
+            level = {(0, 140, 0): 'ok', (0, 120, 220): 'warn', (0, 0, 220): 'bad'}.get(level, 'idle')
             memory = self.life.memory.get(box_id)
             fields = dict(
-                box_id=box_id, record=record, conveyor=conveyor,
+                box_id=box_id, record=record, conveyor=conveyor, status=status, level=level,
                 current=a['current'] if same else None,
                 confirmed=len(memory.confirmed()) if memory else 0,
                 retained=a['retained'] if same else None,

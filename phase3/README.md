@@ -9,6 +9,13 @@
 
 ## Live webcam
 
+Sources: a local camera (0 to 3) or a phone running the IP Webcam app (type the
+address it shows, a local-network http address only). These come from the
+live-camera pull request and use its camera opening (DirectShow, MJPG), slow-start
+allowance and background-shape filtering in live.py. Its continuous mode is an
+option here ("Keep running after an uncertain box"), off by default, so an
+uncertain box still stops the simulated conveyor. A box is never passed by it.
+
 Choose "Live Webcam" and a camera number, then Start. Start loads the models and
 opens the camera (10 to 16 s on the test laptop). The left picture is the live
 camera; the right one is the last frame that was counted, with its circles.
@@ -40,3 +47,8 @@ and a verified box exit. Anything else stops.
 - white_49_jumbled_fast has no usable full-box frame (box detector).
 - Dataset videos replay cached model outputs. Other videos run live and slower.
 - Thresholds were chosen on this same footage. There is no independent validation.
+
+## Blue-wire data
+
+`python phase3/older_videos.py` runs fusion on the 7 older videos. `python phase3/blue_annotation.py`
+built phase3/blue_annotation/ (38 frames to label; see its README). Nothing is labelled or trained yet.

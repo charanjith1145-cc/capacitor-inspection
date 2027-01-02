@@ -190,6 +190,7 @@ class Session:
         # Cameras run continuously by default; recorded videos keep the latched stop.
         self.life.continuous = isinstance(source, CameraSource) if continuous is None else continuous
         self.latest = None          # (seq, source_time, image, wall)
+        self.capture_gap = 0.0      # longest wait for a frame since the tracker last ran
         self.now_count = None       # (supported, raw, wall): on-screen estimate only
         self.preview_seq = None
         self.overlay = ([], [])     # openings, capacitor candidates
@@ -254,6 +255,8 @@ class Session:
         for seq, t, im in self.source.frames(self.stop_event):
             now = time.monotonic()
             with self.new_frame:
+                if self.latest:
+                    self.capture_gap = max(self.capture_gap, now - self.last_wall)
                 self.latest, self.last_wall = (seq, t, im, now), now
                 self.times['capture'].append(now)
                 self.new_frame.notify_all()
@@ -275,7 +278,12 @@ class Session:
                 continue
             if t_src - done_time > self.MAX_BLIND_S:
                 with self.lock:
-                    self._fault(f'Tracker overload: {t_src - done_time:.1f}s of video not examined')
+                    if self.capture_gap >= .8 * (t_src - done_time):    # frames stopped arriving; the tracker was idle
+                        self._fault(f'Camera stream paused for {self.capture_gap:.1f}s (network or camera); '
+                                    f'that video was not examined')
+                    else:
+                        self._fault(f'Tracker overload: {t_src - done_time:.1f}s of video not examined')
+                self.capture_gap = 0.0
                 done_time = t_src
                 continue
             start = time.perf_counter()
@@ -283,6 +291,7 @@ class Session:
             self.box_ms.append((time.perf_counter() - start) * 1000)
             self.times['track'].append(time.monotonic())
             done_seq, done_time = seq, t_src
+            self.capture_gap = 0.0
             quad = None
             with self.lock:
                 self.stats['tracked_frames'] += 1

@@ -38,8 +38,9 @@ def check(root):
         else:
             polys, bad = read_labels(label)
             # duplicates: two outlines on one capacitor (pixel units, 474x850 frames)
-            c = [p.mean(axis=0) * (474, 850) for p in polys]
-            size = [np.ptp(p * (474, 850), axis=0).mean() for p in polys]
+            dims = (int(r.get('width') or 474), int(r.get('height') or 850))   # phase 3 blue package adds these
+            c = [p.mean(axis=0) * dims for p in polys]
+            size = [np.ptp(p * dims, axis=0).mean() for p in polys]
             for i in range(len(c)):
                 for j in range(i):
                     if np.linalg.norm(c[i] - c[j]) < .35 * min(size[i], size[j]):
@@ -51,7 +52,8 @@ def check(root):
                     bad.append('hidden_count missing')
                 else:
                     total = len(polys) + int(r['hidden_count'])
-                    if total != int(r['box_count_from_filename']) and not r.get('mismatch_reason', '').strip():
+                    expected = r['box_count_from_filename'].strip()      # blank: the real count is not known yet
+                    if expected and total != int(expected) and not r.get('mismatch_reason', '').strip():
                         bad.append(f'{total} labelled+hidden vs {r["box_count_from_filename"]} in filename; '
                                    're-check, or explain in a mismatch_reason column (never force the number)')
         if bad:

@@ -1,6 +1,6 @@
 # Blue-wire occlusion experiment (not production validated)
 
-Enable in the dashboard: `python dashboard.py --occlusion` (off by default).
+Enable in the dashboard: `the removed dashboard.py --occlusion (see git history)` (off by default).
 
 - variant_occlusion.py   rescue-only filter for wire-covered YOLO masks
 - variant_registered.py  adds bounded registration between frames before verify

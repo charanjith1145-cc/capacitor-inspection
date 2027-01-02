@@ -14,3 +14,8 @@ phase2/annotation/
 *.before_queue
 *.log
 phase3/overlay_samples.jpg
+phase3/cache/
+phase3/blue_annotation/
+phase3/shadow_log/
+phase3/*.before_*
+phase3/live.py.before_*

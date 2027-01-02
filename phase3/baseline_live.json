@@ -1,0 +1,550 @@
+[
+ {
+  "video": "white_48_arranged",
+  "shadow": "off",
+  "video_s": 20.1,
+  "wall_s": 29.9,
+  "box_ms_med": 112,
+  "box_ms_p95": 250,
+  "capacitor_ms_med": 1078,
+  "capacitor_ms_p95": 1714,
+  "lag_ms_med": 1531,
+  "lag_ms_p95": 2416,
+  "tracker_fps": 4.1,
+  "counted": 9,
+  "discarded": 50,
+  "counts": [
+   48
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "48 confirmed capacitors"
+  ],
+  "decision_s": [
+   1.62
+  ],
+  "faults": [],
+  "cpu_s": 33.3,
+  "peak_rss_mb": 735,
+  "shadow_ms_med": null,
+  "shadow_ms_p95": null
+ },
+ {
+  "video": "white_48_fast",
+  "shadow": "off",
+  "video_s": 9.0,
+  "wall_s": 9.6,
+  "box_ms_med": 105,
+  "box_ms_p95": 230,
+  "capacitor_ms_med": 1059,
+  "capacitor_ms_p95": 1226,
+  "lag_ms_med": 1281,
+  "lag_ms_p95": 3231,
+  "tracker_fps": 6.9,
+  "counted": 5,
+  "discarded": 13,
+  "counts": [
+   0
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 5 full-box frames"
+  ],
+  "decision_s": [
+   2.83
+  ],
+  "faults": [],
+  "cpu_s": 16.1,
+  "peak_rss_mb": 728,
+  "shadow_ms_med": null,
+  "shadow_ms_p95": null
+ },
+ {
+  "video": "white_48_jumbled",
+  "shadow": "off",
+  "video_s": 20.0,
+  "wall_s": 20.6,
+  "box_ms_med": 107,
+  "box_ms_p95": 216,
+  "capacitor_ms_med": 1048,
+  "capacitor_ms_p95": 1169,
+  "lag_ms_med": 1375,
+  "lag_ms_p95": 2383,
+  "tracker_fps": 6.9,
+  "counted": 11,
+  "discarded": 60,
+  "counts": [
+   46
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "46 confirmed capacitors"
+  ],
+  "decision_s": [
+   2.66
+  ],
+  "faults": [],
+  "cpu_s": 33.6,
+  "peak_rss_mb": 733,
+  "shadow_ms_med": null,
+  "shadow_ms_p95": null
+ },
+ {
+  "video": "white_48_jumbled_fast",
+  "shadow": "off",
+  "video_s": 7.3,
+  "wall_s": 7.7,
+  "box_ms_med": 113,
+  "box_ms_p95": 203,
+  "capacitor_ms_med": 990,
+  "capacitor_ms_p95": 1099,
+  "lag_ms_med": 1719,
+  "lag_ms_p95": 3006,
+  "tracker_fps": 6.8,
+  "counted": 4,
+  "discarded": 5,
+  "counts": [
+   0
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 4 full-box frames"
+  ],
+  "decision_s": [
+   2.72
+  ],
+  "faults": [],
+  "cpu_s": 13.4,
+  "peak_rss_mb": 752,
+  "shadow_ms_med": null,
+  "shadow_ms_p95": null
+ },
+ {
+  "video": "white_49_arranged",
+  "shadow": "off",
+  "video_s": 24.5,
+  "wall_s": 25.1,
+  "box_ms_med": 104,
+  "box_ms_p95": 176,
+  "capacitor_ms_med": 1014,
+  "capacitor_ms_p95": 1130,
+  "lag_ms_med": 1375,
+  "lag_ms_p95": 2332,
+  "tracker_fps": 6.4,
+  "counted": 10,
+  "discarded": 47,
+  "counts": [
+   49
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "49 confirmed capacitors"
+  ],
+  "decision_s": [
+   2.44
+  ],
+  "faults": [],
+  "cpu_s": 37.4,
+  "peak_rss_mb": 765,
+  "shadow_ms_med": null,
+  "shadow_ms_p95": null
+ },
+ {
+  "video": "white_49_fast",
+  "shadow": "off",
+  "video_s": 8.4,
+  "wall_s": 9.3,
+  "box_ms_med": 111,
+  "box_ms_p95": 246,
+  "capacitor_ms_med": 1081,
+  "capacitor_ms_p95": 1309,
+  "lag_ms_med": 2110,
+  "lag_ms_p95": 3282,
+  "tracker_fps": 6.8,
+  "counted": 4,
+  "discarded": 5,
+  "counts": [
+   0
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 4 full-box frames"
+  ],
+  "decision_s": [
+   2.86
+  ],
+  "faults": [],
+  "cpu_s": 15.0,
+  "peak_rss_mb": 755,
+  "shadow_ms_med": null,
+  "shadow_ms_p95": null
+ },
+ {
+  "video": "white_49_jumbled",
+  "shadow": "off",
+  "video_s": 25.0,
+  "wall_s": 25.6,
+  "box_ms_med": 112,
+  "box_ms_p95": 263,
+  "capacitor_ms_med": 1055,
+  "capacitor_ms_p95": 1396,
+  "lag_ms_med": 1531,
+  "lag_ms_p95": 2268,
+  "tracker_fps": 5.7,
+  "counted": 10,
+  "discarded": 49,
+  "counts": [
+   47
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "47 confirmed capacitors"
+  ],
+  "decision_s": [
+   1.95
+  ],
+  "faults": [],
+  "cpu_s": 32.9,
+  "peak_rss_mb": 755,
+  "shadow_ms_med": null,
+  "shadow_ms_p95": null
+ },
+ {
+  "video": "white_49_jumbled_fast",
+  "shadow": "off",
+  "video_s": 11.3,
+  "wall_s": 11.8,
+  "box_ms_med": 80,
+  "box_ms_p95": 217,
+  "capacitor_ms_med": null,
+  "capacitor_ms_p95": null,
+  "lag_ms_med": null,
+  "lag_ms_p95": null,
+  "tracker_fps": 6.9,
+  "counted": 0,
+  "discarded": 0,
+  "counts": [
+   0
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 0 full-box frames"
+  ],
+  "decision_s": [
+   0.0
+  ],
+  "faults": [],
+  "cpu_s": 13.5,
+  "peak_rss_mb": 713,
+  "shadow_ms_med": null,
+  "shadow_ms_p95": null
+ },
+ {
+  "video": "white_50_arranged",
+  "shadow": "off",
+  "video_s": 24.8,
+  "wall_s": 25.3,
+  "box_ms_med": 101,
+  "box_ms_p95": 213,
+  "capacitor_ms_med": 1023,
+  "capacitor_ms_p95": 1139,
+  "lag_ms_med": 1375,
+  "lag_ms_p95": 2002,
+  "tracker_fps": 8.0,
+  "counted": 10,
+  "discarded": 52,
+  "counts": [
+   50
+  ],
+  "verdicts": [
+   "PASS"
+  ],
+  "reasons": [
+   "exactly 50 confirmed and seen together repeatedly"
+  ],
+  "decision_s": [
+   1.86
+  ],
+  "faults": [],
+  "cpu_s": 43.2,
+  "peak_rss_mb": 753,
+  "shadow_ms_med": null,
+  "shadow_ms_p95": null
+ },
+ {
+  "video": "white_50_fast",
+  "shadow": "off",
+  "video_s": 10.2,
+  "wall_s": 11.8,
+  "box_ms_med": 106,
+  "box_ms_p95": 249,
+  "capacitor_ms_med": 1075,
+  "capacitor_ms_p95": 1380,
+  "lag_ms_med": 1469,
+  "lag_ms_p95": 3554,
+  "tracker_fps": 6.8,
+  "counted": 6,
+  "discarded": 18,
+  "counts": [
+   0
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 6 full-box frames"
+  ],
+  "decision_s": [
+   3.44
+  ],
+  "faults": [],
+  "cpu_s": 19.9,
+  "peak_rss_mb": 777,
+  "shadow_ms_med": null,
+  "shadow_ms_p95": null
+ },
+ {
+  "video": "white_50_jumbled",
+  "shadow": "off",
+  "video_s": 18.1,
+  "wall_s": 18.7,
+  "box_ms_med": 108,
+  "box_ms_p95": 220,
+  "capacitor_ms_med": 1222,
+  "capacitor_ms_p95": 1293,
+  "lag_ms_med": 1750,
+  "lag_ms_p95": 2961,
+  "tracker_fps": 6.4,
+  "counted": 6,
+  "discarded": 26,
+  "counts": [
+   0
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 6 full-box frames"
+  ],
+  "decision_s": [
+   2.44
+  ],
+  "faults": [],
+  "cpu_s": 24.0,
+  "peak_rss_mb": 772,
+  "shadow_ms_med": null,
+  "shadow_ms_p95": null
+ },
+ {
+  "video": "white_50_jumbled_fast",
+  "shadow": "off",
+  "video_s": 8.7,
+  "wall_s": 9.3,
+  "box_ms_med": 105,
+  "box_ms_p95": 225,
+  "capacitor_ms_med": 1192,
+  "capacitor_ms_p95": 1280,
+  "lag_ms_med": 1828,
+  "lag_ms_p95": 3034,
+  "tracker_fps": 7.4,
+  "counted": 4,
+  "discarded": 9,
+  "counts": [
+   0
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 4 full-box frames"
+  ],
+  "decision_s": [
+   2.98
+  ],
+  "faults": [],
+  "cpu_s": 14.2,
+  "peak_rss_mb": 783,
+  "shadow_ms_med": null,
+  "shadow_ms_p95": null
+ },
+ {
+  "video": "confirmed_50",
+  "shadow": "off",
+  "video_s": 14.4,
+  "wall_s": 15.4,
+  "box_ms_med": 128,
+  "box_ms_p95": 237,
+  "capacitor_ms_med": 1108,
+  "capacitor_ms_p95": 1187,
+  "lag_ms_med": 1648,
+  "lag_ms_p95": 3004,
+  "tracker_fps": 5.3,
+  "counted": 6,
+  "discarded": 17,
+  "counts": [
+   0
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "only 6 full-box frames"
+  ],
+  "decision_s": [
+   3.03
+  ],
+  "faults": [],
+  "cpu_s": 18.6,
+  "peak_rss_mb": 792,
+  "shadow_ms_med": null,
+  "shadow_ms_p95": null
+ },
+ {
+  "video": "suspected_underfilled",
+  "shadow": "off",
+  "video_s": 15.7,
+  "wall_s": 16.2,
+  "box_ms_med": 105,
+  "box_ms_p95": 225,
+  "capacitor_ms_med": null,
+  "capacitor_ms_p95": null,
+  "lag_ms_med": null,
+  "lag_ms_p95": null,
+  "tracker_fps": 0.7,
+  "counted": 0,
+  "discarded": 0,
+  "counts": [
+   0
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "Not fully inspected: a stop was already latched"
+  ],
+  "decision_s": [
+   0.0
+  ],
+  "faults": [
+   "Box left view before a verified exit"
+  ],
+  "cpu_s": 3.1,
+  "peak_rss_mb": 738,
+  "shadow_ms_med": null,
+  "shadow_ms_p95": null
+ },
+ {
+  "video": "blue_full_A",
+  "shadow": "off",
+  "video_s": 18.6,
+  "wall_s": 19.2,
+  "box_ms_med": 123,
+  "box_ms_p95": 249,
+  "capacitor_ms_med": 1156,
+  "capacitor_ms_p95": 1440,
+  "lag_ms_med": 1602,
+  "lag_ms_p95": 3264,
+  "tracker_fps": 6.2,
+  "counted": 12,
+  "discarded": 52,
+  "counts": [
+   44
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "44 confirmed capacitors"
+  ],
+  "decision_s": [
+   3.48
+  ],
+  "faults": [],
+  "cpu_s": 26.6,
+  "peak_rss_mb": 799,
+  "shadow_ms_med": null,
+  "shadow_ms_p95": null
+ },
+ {
+  "video": "blue_full_B",
+  "shadow": "off",
+  "video_s": 11.2,
+  "wall_s": 12.0,
+  "box_ms_med": 119,
+  "box_ms_p95": 253,
+  "capacitor_ms_med": null,
+  "capacitor_ms_p95": null,
+  "lag_ms_med": null,
+  "lag_ms_p95": null,
+  "tracker_fps": 5.3,
+  "counted": 0,
+  "discarded": 0,
+  "counts": [
+   0
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "box identity ambiguous: more than one box-like shape in view at once: another box or a background object. Keep one box in view until it has fully left"
+  ],
+  "decision_s": [
+   0.0
+  ],
+  "faults": [],
+  "cpu_s": 9.4,
+  "peak_rss_mb": 733,
+  "shadow_ms_med": null,
+  "shadow_ms_p95": null
+ },
+ {
+  "video": "blue_full_C_portrait",
+  "shadow": "off",
+  "video_s": 5.7,
+  "wall_s": 6.3,
+  "box_ms_med": 101,
+  "box_ms_p95": 198,
+  "capacitor_ms_med": null,
+  "capacitor_ms_p95": null,
+  "lag_ms_med": null,
+  "lag_ms_p95": null,
+  "tracker_fps": 6.1,
+  "counted": 0,
+  "discarded": 0,
+  "counts": [
+   0
+  ],
+  "verdicts": [
+   "UNCERTAIN"
+  ],
+  "reasons": [
+   "Not fully inspected: a stop was already latched"
+  ],
+  "decision_s": [
+   0.0
+  ],
+  "faults": [
+   "Box left view before a verified exit"
+  ],
+  "cpu_s": 6.7,
+  "peak_rss_mb": 722,
+  "shadow_ms_med": null,
+  "shadow_ms_p95": null
+ }
+]

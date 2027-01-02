@@ -20,7 +20,7 @@ import auto_box_replay as A
 from evidence import extract, dedup
 from fusion import BoxMemory, project
 
-WEBCAM = 'Live Webcam'
+WEBCAM, PHONE = 'Live Webcam', 'Phone Camera (IP Webcam app)'
 GREEN, YELLOW, ORANGE = (60, 220, 60), (0, 235, 255), (0, 140, 255)
 
 
@@ -140,7 +140,9 @@ small{color:#9ab}
 <figure><figcaption id="feedcap">Video feed</figcaption><img id="feed" alt="video feed"></figure>
 <figure id="analysedbox" hidden><figcaption id="analysedcap"></figcaption><img id="analysed" alt="counted frame" hidden></figure>
 <aside>
-<p><select id="source"></select> <select id="camera" hidden><option value="0">Camera 0</option><option value="1">Camera 1</option><option value="2">Camera 2</option><option value="3">Camera 3</option></select> <button id="start">Start</button> <button id="stop">Stop</button></p>
+<p><select id="source"></select> <input id="url" type="text" placeholder="192.168.1.5:8080" aria-label="Phone address" hidden> <select id="camera" hidden><option value="0">Camera 0</option><option value="1">Camera 1</option><option value="2">Camera 2</option><option value="3">Camera 3</option></select> <button id="start">Start</button> <button id="stop">Stop</button></p>
+<label id="contbox" hidden><input type="checkbox" id="cont"> Keep running after an uncertain box (camera only)</label>
+<div id="status" class="card" hidden><span>Camera view</span><b id="statustext" style="font-size:18px"></b></div>
 <div class="card"><span>Conveyor (simulated)</span><b id="conveyor">IDLE</b><small id="why"></small></div>
 <div class="card"><span>Box ID</span><b id="box_id">-</b></div>
 <div class="card"><span>Current frame count</span><b id="current">-</b></div>
@@ -152,10 +154,10 @@ small{color:#9ab}
 <script>
 const $=id=>document.getElementById(id);let seq=-1;
 fetch('/api/sources').then(r=>r.json()).then(l=>{for(const n of l){const o=document.createElement('option');o.textContent=n;$('source').append(o)}});
-$('source').onchange=()=>{$('camera').hidden=$('source').value!=='Live Webcam'};
+$('source').onchange=()=>{const v=$('source').value;$('camera').hidden=v!=='Live Webcam';$('url').hidden=!v.startsWith('Phone');$('contbox').hidden=!(v==='Live Webcam'||v.startsWith('Phone'))};
 const send=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
 $('stop').onclick=()=>send('/api/stop',{});
-$('start').onclick=()=>{seq=-1;send('/api/start',{source:$('source').value,camera:+$('camera').value})};
+$('start').onclick=()=>{seq=-1;send('/api/start',{source:$('source').value,camera:+$('camera').value,url:$('url').value,continuous:$('cont').checked})};
 async function poll(){
  try{const s=await (await fetch('/api/state?since='+seq)).json();
   if(s.seq!==undefined&&s.seq!==seq){seq=s.seq;if(s.image)$('feed').src='data:image/jpeg;base64,'+s.image;
@@ -163,7 +165,8 @@ async function poll(){
    $('conveyor').textContent=s.conveyor;$('conveyor').style.color=s.conveyor==='STOP'?'#ff6b6b':'#6ee7a0';
    $('why').textContent=s.record?'Box '+s.record.box_id+': '+s.record.status+' - '+s.record.reason:'';
    $('detections').textContent='Detections: '+s.detections+'.';
-   const live=s.timing!==undefined;$('analysedbox').hidden=!live;$('analysed').hidden=!s.analysed;
+   const live=s.timing!==undefined;$('status').hidden=!live;if(live){$('statustext').textContent=s.status||'';$('statustext').style.color={ok:'#6ee7a0',warn:'#ffb454',bad:'#ff6b6b'}[s.level]||'#9ab'}
+   $('analysedbox').hidden=!live;$('analysed').hidden=!s.analysed;
    $('feedcap').textContent=live?'Live camera (no overlay)':'Video feed';
    const t=s.timing||{};if(s.analysed)$('analysed').src='data:image/jpeg;base64,'+s.analysed;
    $('analysedcap').textContent=s.analysed?'Last counted frame, '+t.overlay_age_s+' s old':'No counted frame yet for this box';
@@ -178,6 +181,7 @@ lock = threading.Lock()
 current = dict(seq=0)
 job = dict(thread=None, stop=threading.Event())
 loaded = []                 # live models, loaded on first webcam start
+SHADOW = [False]            # --shadow: log the extra verification checks (phase3/shadow_log); never changes a verdict
 
 
 def jpeg(im):
@@ -194,13 +198,13 @@ def publish(im, state):
         current.update(state, seq=keep + 1, image=image)
 
 
-def watch(source, stop):
+def watch(source, stop, continuous=False):
     """Run one webcam session and publish it about ten times a second."""
     if not loaded:
         publish(np.zeros((360, 640, 3), np.uint8), dict(conveyor='STARTING', detections='loading models'))
         loaded.extend(inspect_video.models(4))
     boxfix.apply()                          # same box corrections as the recorded path
-    session = webcam.Session(source, *loaded, draw=draw)
+    session = webcam.Session(source, *loaded, draw=draw, continuous=continuous, shadow=SHADOW[0])
     session.start()
     blank, asked = np.zeros((360, 640, 3), np.uint8), False
     while True:
@@ -224,10 +228,13 @@ def halt():
         job['thread'].join()
 
 
-def start(name, camera=0):
+def start(name, camera=0, url='', continuous=False):
     if name == WEBCAM:
         if camera not in (0, 1, 2, 3):
             raise ValueError('camera')
+        source = webcam.Camera(camera)
+    elif name == PHONE:
+        source = webcam.Camera(webcam.phone_url(url))
     else:
         paths = videos()[name]
     halt()
@@ -235,8 +242,8 @@ def start(name, camera=0):
 
     def work(stop=job['stop']):
         try:
-            if name == WEBCAM:
-                watch(webcam.Camera(camera), stop)
+            if name in (WEBCAM, PHONE):
+                watch(source, stop, bool(continuous))
             else:
                 inspect(paths, publish, stop)
         except Exception as e:
@@ -269,7 +276,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == '/':
             return self.send(PAGE.encode(), 'text/html; charset=utf-8')
         if path == '/api/sources':
-            return self.send(json.dumps(list(videos()) + [WEBCAM]).encode())
+            return self.send(json.dumps(list(videos()) + [WEBCAM, PHONE]).encode())
         if path == '/api/state':
             with lock:
                 same = query == f"since={current['seq']}"
@@ -290,18 +297,20 @@ class Handler(BaseHTTPRequestHandler):
                         current.update(seq=current['seq'] + 1, conveyor='STOP',
                                        record=dict(box_id=current.get('box_id') or '-', status='STOP', reason='stopped by operator'))
             else:
-                start(body['source'], body.get('camera', 0))
+                start(body['source'], body.get('camera', 0), body.get('url', ''), body.get('continuous', False))
         except (KeyError, ValueError, TypeError):
             return self.send(b'{}', status=400)
         self.send(b'{}', status=202)
 
 
 if __name__ == '__main__':
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8766
+    SHADOW[0] = '--shadow' in sys.argv
+    numbers = [a for a in sys.argv[1:] if a.isdigit()]
+    port = int(numbers[0]) if numbers else 8766
     server = ThreadingHTTPServer(('127.0.0.1', port), Handler)
     url = f'http://127.0.0.1:{port}'
-    print(f'Experimental demo: {url}  (Ctrl+C to exit)', flush=True)
-    if len(sys.argv) == 1:
+    print(f'Experimental demo: {url}  (Ctrl+C to exit)' + ('  [shadow verification logging ON]' if SHADOW[0] else ''), flush=True)
+    if not numbers:
         threading.Thread(target=lambda: webbrowser.open(url), daemon=True).start()
     try:
         server.serve_forever()
