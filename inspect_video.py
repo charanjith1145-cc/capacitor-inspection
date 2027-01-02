@@ -12,7 +12,8 @@ def models(threads=4):
     torch.set_num_threads(threads)
     cv2.setNumThreads(1)
     box=YOLO(str(HERE/'models/box_opening_openvino_model'),task='segment')
-    caps=YOLO(str(HERE/'models/capacitor_segmenter.pt'),task='segment')
+    # OpenVINO copy of the same weights: faster on CPU, same counts on both samples.
+    caps=YOLO(str(HERE/'models/capacitor_segmenter_openvino_model'),task='segment')
     if 'box_opening' not in box.names.values() or 'capacitor_body' not in caps.names.values():
         raise RuntimeError('Unexpected model classes')
     return box,caps

@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from threading import Thread, Lock
 from types import SimpleNamespace
-import json, time, uuid, argparse, webbrowser, os, sys
+import json, time, uuid, argparse, webbrowser, os, sys, ipaddress
 import cv2
 from inspect_video import models
 from auto_box_replay import run
@@ -28,6 +28,7 @@ worker_models=None
 THREADS=4
 OCCLUSION=False
 session=None            # live (asynchronous) inspection
+CAMERAS={'webcam':0,'webcam:1':1,'webcam:2':2}
 PLAYLISTS={'white_then_white':['confirmed_50','confirmed_50'],
            'white_then_underfilled':['confirmed_50','suspected_underfilled']}
 
@@ -38,6 +39,16 @@ def save_live(s):
     RESULTS.mkdir(exist_ok=True)
     (RESULTS/f'live_{s.run_id}.json').write_text(json.dumps(s.state(),indent=2),encoding='utf-8')
 
+def phone_url(text):
+    """Accept only an http stream on the local network, e.g. 192.168.1.5:8080."""
+    if not isinstance(text,str) or not text.strip():raise ValueError('Enter the address shown by IP Webcam')
+    text=text.strip()
+    u=urlsplit(text if '://' in text else 'http://'+text)
+    try:ip=ipaddress.ip_address(u.hostname or '');port=u.port or 8080
+    except ValueError:raise ValueError('Address must look like 192.168.1.5:8080')
+    if u.scheme!='http' or not ip.is_private or u.username:raise ValueError('Use a local network http address without a login')
+    return f'http://{ip}:{port}/video'
+
 def start_live(req):
     global session,worker_models
     key=req.get('source');speed=req.get('speed',1)
@@ -45,7 +56,8 @@ def start_live(req):
     if not isinstance(key,str):raise ValueError('Unknown source')
     with lock:
         if live_busy() or state['phase'] in ('loading','running'):return None
-        if key=='webcam':source=CameraSource(0)
+        if key=='phone':source=CameraSource(phone_url(req.get('url')))
+        elif key in CAMERAS:source=CameraSource(CAMERAS[key])
         elif key in PLAYLISTS:source=FileSource([SAMPLES[k] for k in PLAYLISTS[key]],speed)
         elif key in SAMPLES:source=FileSource([SAMPLES[key]],speed)
         elif key in uploaded:source=FileSource([uploaded[key][0]],speed)
